@@ -298,7 +298,7 @@ const T = {
     onair: "En el aire", tuned: "Sintonizado", between: "Entre emisoras", offLamp: "Radio apagada", source: "Archivo de origen",
     youtube: "Buscar en YouTube", archives: "Archivos para explorar", openTitle: "Esta frecuencia está libre",
     wanted: "Canciones que esperamos grabar aquí:", wantedList: ["Canciones de cuna (kantikas de kuna)", "Canciones de boda", "Romances en haketía y ladino", "Canciones de fiesta en la mesa familiar"],
-    switchHint: "Enciende la radio para escuchar.", contentNote: "Las notas de cada canción están por ahora en inglés." },
+    switchHint: "Enciende la radio para escuchar.", contentNote: "" },
   lad: { eyebrow: "Sephardi Spaces · Muzika", lede: "Enregistramientos de todo el mundo sefaradí en un solo kuadrante de radio. Va del oeste al este, de Miami a Yerushalayim, komo las rutas del Atlas. Arrastralo o uza las flechas, i oye el ruido entre las sivdades.",
     hint: "Arrasta para sintonizar", west: "Oeste", east: "Este", vol: "Vol", on: "Aksende", off: "Amata",
     listings: "Programa", listingsLede: "Segun el kalendario ebreo. Eskoje un enregistramiento i el kuadrante viaja asta el.",
@@ -309,7 +309,7 @@ const T = {
     onair: "En el aire", tuned: "Sintonizado", between: "Entre estasiones", offLamp: "Radio amatada", source: "Dosya orijinala",
     youtube: "Bushkar en YouTube", archives: "Arshivos para eksplorar", openTitle: "Esta frekuensia esta libre",
     wanted: "Kantikas ke keremos enregistrar aki:", wantedList: ["Kantikas de kuna", "Kantikas de boda", "Romansas en haketía i ladino", "Kantikas de fiesta en la meza de famiya"],
-    switchHint: "Aksende la radio para oyir.", contentNote: "Las notas de kada kantika estan por agora en inglez." }
+    switchHint: "Aksende la radio para oyir.", contentNote: "" }
 };
 let lang = "en";
 try { const s = localStorage.getItem("ondas-lang"); if (s && T[s]) lang = s; } catch (e) {}
@@ -327,7 +327,10 @@ if (EMBED && window.ResizeObserver) new ResizeObserver(() => tellParent({ h: Mat
 
 const t = k => (T[lang] && T[lang][k] !== undefined ? T[lang][k] : T.en[k]);
 
-let DATA, ST = [], occName = {};
+let DATA, ST = [];
+/* The text in a chosen language: stations.json stores "note", "note_es", "note_lad" and so on. */
+const L = (o, k) => (o ? (o[k + "_" + lang] ?? o[k] ?? "") : "");
+const occName = id => L((DATA.occasions || []).find(o => o.id === id), "name");
 let pos = 0, nearest = 0, locked = -1, powered = false, sweeping = false;
 const progIdx = {};
 const audio = $("audio");
@@ -347,7 +350,7 @@ function buildScale() {
   ST.forEach((s, i) => {
     h += `<div class="st${s.open ? " open" : ""}" id="st-${s.id}" style="left:${XS[i]}px">
       <span class="lon">${fmtLon(s.lon)}</span><span class="tk"></span>
-      <span class="nm">${esc(s.city)}</span><span class="rg">${esc(s.region)}</span></div>`;
+      <span class="nm">${esc(L(s, "city"))}</span><span class="rg">${esc(L(s, "region"))}</span></div>`;
   });
   sc.innerHTML = h;
   $("dial").setAttribute("aria-valuemax", String(n - 1));
@@ -370,11 +373,11 @@ function setPos(p, fromUser) {
   $("freq").textContent = fmtLon(lon);
   if (i !== nearest) { document.querySelector(".st.here")?.classList.remove("here"); nearest = i; renderCard(); }
   $("st-" + ST[i].id).classList.toggle("here", strength > 0);
-  $("rcity").textContent = strength > 0 ? ST[i].city : t("between");
+  $("rcity").textContent = strength > 0 ? L(ST[i], "city") : t("between");
   $("eye").style.setProperty("--w", (8 + (1 - strength) * 82) + "deg");
   const dial = $("dial");
   dial.setAttribute("aria-valuenow", String(i));
-  dial.setAttribute("aria-valuetext", strength > 0 ? ST[i].city : t("between"));
+  dial.setAttribute("aria-valuetext", strength > 0 ? L(ST[i], "city") : t("between"));
   mix(strength, d);
   if (strength > 0) onLock(i); else onUnlock();
   updateNow();
@@ -494,9 +497,9 @@ function renderCard() {
   if (!s) return;
   const live = powered && locked === nearest && !audio.paused;
   const lamp = `<span class="onair-lamp${live ? " live" : ""}" id="lamp">${powered ? (live ? t("onair") : t("tuned")) : t("offLamp")}</span>`;
-  let h = `<div class="c-head"><div class="c-city">${esc(s.city)}<small>${fmtLon(s.lon)}</small></div>${lamp}</div>`;
+  let h = `<div class="c-head"><div class="c-city">${esc(L(s, "city"))}<small>${fmtLon(s.lon)}</small></div>${lamp}</div>`;
   if (!s.programs.length) {
-    h += `<h3 class="c-title">${esc(t("openTitle"))}</h3><p class="note">${esc(s.note)}</p>
+    h += `<h3 class="c-title">${esc(t("openTitle"))}</h3><p class="note">${esc(L(s, "note"))}</p>
       <p class="incipit" style="margin-top:14px">${esc(t("wanted"))}</p><ul class="wanted">${t("wantedList").map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
     card.innerHTML = h; return;
   }
@@ -506,14 +509,14 @@ function renderCard() {
       `<button type="button" data-prog="${k}" aria-pressed="${k === pi}">${esc(q.title)}</button>`).join("") + `</div>`;
   }
   if (p.script) h += `<div class="script" lang="he" dir="rtl">${esc(p.script)}</div>`;
-  h += `<h3 class="c-title">${esc(p.title)}</h3>`;
+  h += `<h3 class="c-title">${esc(L(p, "title"))}</h3>`;
   if (p.incipit) h += `<p class="incipit">${esc(p.incipit)}</p>`;
-  h += `<dl class="meta"><dt>${t("performer")}</dt><dd>${esc(p.performer)}</dd><dt>${t("recorded")}</dt><dd>${esc(p.recorded)}</dd>
-        <dt>${t("language")}</dt><dd>${esc(p.lang)}</dd><dt>${t("occasion")}</dt><dd>${esc(occName[p.occasion] || "")}</dd></dl>`;
-  h += `<p class="note">${esc(p.note)}</p>`;
+  h += `<dl class="meta"><dt>${t("performer")}</dt><dd>${esc(L(p, "performer"))}</dd><dt>${t("recorded")}</dt><dd>${esc(L(p, "recorded"))}</dd>
+        <dt>${t("language")}</dt><dd>${esc(L(p, "lang"))}</dd><dt>${t("occasion")}</dt><dd>${esc(occName(p.occasion))}</dd></dl>`;
+  h += `<p class="note">${esc(L(p, "note"))}</p>`;
   if (t("contentNote")) h += `<p class="draft" style="margin-top:10px">${esc(t("contentNote"))}</p>`;
-  if (p.pair) h += `<button type="button" class="pair" data-pair="${esc(p.pair.station)}|${esc(p.pair.program)}">⇄ ${esc(p.pair.label)}</button>`;
-  if (p.food) h += `<a class="pair" href="${siteUrl("food")}#${esc(p.food.id)}" target="_top">${esc(p.food.label)} →</a>`;
+  if (p.pair) h += `<button type="button" class="pair" data-pair="${esc(p.pair.station)}|${esc(p.pair.program)}">⇄ ${esc(L(p.pair, "label"))}</button>`;
+  if (p.food) h += `<a class="pair" href="${siteUrl("food")}#${esc(p.food.id)}" target="_top">${esc(L(p.food, "label"))} →</a>`;
   h += `<div class="src"><span>${esc(p.license)}</span><span>${esc(p.credit)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener">${t("source")} ↗</a>${p.dur ? `<span>${fmt(p.dur)}</span>` : ""}</div>`;
   card.innerHTML = h;
 }
@@ -524,8 +527,8 @@ function renderGuide() {
     const rows = [];
     ST.forEach((s, i) => s.programs.forEach((p, k) => { if (p.occasion === o.id) rows.push({ s, i, p, k }); }));
     if (!rows.length) continue;
-    h += `<section class="occ"><div class="occ-h"><b>${esc(o.name)}</b><span>${esc(o.months)}</span></div><p>${esc(o.blurb)}</p>` +
-      rows.map(r => `<button type="button" class="row" data-go="${r.i}|${r.k}" data-pid="${r.p.id}"><span class="rc">${esc(r.s.city)}</span><span class="rt">${esc(r.p.title)}</span><span class="rd">${r.p.dur ? fmt(r.p.dur) : ""}</span></button>`).join("") +
+    h += `<section class="occ"><div class="occ-h"><b>${esc(L(o, "name"))}</b><span>${esc(L(o, "months"))}</span></div><p>${esc(L(o, "blurb"))}</p>` +
+      rows.map(r => `<button type="button" class="row" data-go="${r.i}|${r.k}" data-pid="${r.p.id}"><span class="rc">${esc(L(r.s, "city"))}</span><span class="rt">${esc(L(r.p, "title"))}</span><span class="rd">${r.p.dur ? fmt(r.p.dur) : ""}</span></button>`).join("") +
       `</section>`;
   }
   g.innerHTML = h;
@@ -535,16 +538,16 @@ function renderGuideState() {
   document.querySelectorAll(".row").forEach(r => r.classList.toggle("cur", powered && r.dataset.pid === id));
 }
 function renderOff() {
-  let h = DATA.offair.map(gp => `<div class="off-col"><h3>${esc(gp.group)}</h3><ul>` + gp.items.map(it =>
-    `<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.q)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a><small>${esc(it.note)} · ${t("youtube")}</small></li>`).join("") + `</ul></div>`).join("");
+  let h = DATA.offair.map(gp => `<div class="off-col"><h3>${esc(L(gp, "group"))}</h3><ul>` + gp.items.map(it =>
+    `<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.q)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a><small>${esc(L(it, "note"))} · ${t("youtube")}</small></li>`).join("") + `</ul></div>`).join("");
   h += `<div class="off-col"><h3>${t("archives")}</h3><ul>` + DATA.archives.map(a =>
-    `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)} ↗</a><small>${esc(a.note)}</small></li>`).join("") + `</ul></div>`;
+    `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L(a, "name"))} ↗</a><small>${esc(L(a, "note"))}</small></li>`).join("") + `</ul></div>`;
   $("offgrid").innerHTML = h;
 }
 
 function updateNow() {
   const p = locked >= 0 ? currentProgram(locked) : null;
-  $("rnow").textContent = !powered ? t("switchHint") : (p ? p.title + " · " + p.performer : (locked >= 0 ? t("openTitle") : ""));
+  $("rnow").textContent = !powered ? t("switchHint") : (p ? L(p, "title") + " · " + L(p, "performer") : (locked >= 0 ? t("openTitle") : ""));
   const lamp = $("lamp");
   if (lamp) {
     const live = powered && locked === nearest && !audio.paused && !!p;
@@ -560,7 +563,7 @@ function applyLang() {
     "t-listings": "listings", "t-listings-lede": "listingsLede", "t-off": "offT", "t-off-lede": "offLede", "t-rights": "rights" };
   for (const id in map) $(id).textContent = t(map[id]);
   $("power").textContent = powered ? t("off") : t("on");
-  renderCard(); renderOff(); setPos(pos);
+  buildScale(); renderGuide(); renderGuideState(); renderCard(); renderOff(); setPos(pos);
 }
 
 /* ---------- input ---------- */
@@ -655,7 +658,6 @@ function bind() {
 /* ---------- start ---------- */
 fetch("stations.json").then(r => r.json()).then(d => {
   DATA = d; ST = d.stations;
-  d.occasions.forEach(o => occName[o.id] = o.name);
   buildScale(); renderGuide(); renderOff(); bind();
   const fromHash = ST.findIndex(s => "#" + s.id === location.hash);
   const start = fromHash >= 0 ? fromHash : ST.findIndex(s => s.id === "salonica");

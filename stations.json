@@ -4,25 +4,43 @@
       "id": "yamim",
       "name": "High Holy Days",
       "months": "Elul – Tishri",
-      "blurb": "Penitential nights in Elul, then Rosh Hashanah and Yom Kippur."
+      "blurb": "Penitential nights in Elul, then Rosh Hashanah and Yom Kippur.",
+      "name_es": "Altas Fiestas",
+      "blurb_es": "Noches de penitencia en Elul, después Rosh Hashaná y Yom Kipur.",
+      "name_lad": "Rosh Ashana i Kipur",
+      "blurb_lad": "Noches de selihot en Elul, despues Rosh Ashana i Kipur."
     },
     {
       "id": "pesach",
       "name": "Pesach and the Omer",
       "months": "Nisan – Iyar",
-      "blurb": "The Seder, the Song of Songs, and the 49 evenings of counting."
+      "blurb": "The Seder, the Song of Songs, and the 49 evenings of counting.",
+      "name_es": "Pésaj y el Ómer",
+      "blurb_es": "El Séder, el Cantar de los Cantares y las 49 noches de la cuenta.",
+      "name_lad": "Pesah i el Omer",
+      "blurb_lad": "El Seder, el Kantar de los Kantares i las 49 noches del kuento."
     },
     {
       "id": "lag",
       "name": "Lag BaOmer",
       "months": "18 Iyar",
-      "blurb": "Bonfires and pilgrimages to the tombs of sages."
+      "blurb": "Bonfires and pilgrimages to the tombs of sages.",
+      "name_es": "Lag BaÓmer",
+      "blurb_es": "Hogueras y peregrinaciones a las tumbas de los sabios.",
+      "name_lad": "Lag baOmer",
+      "blurb_lad": "Fuegos i vijitas a las tumbas de los sabios."
     },
     {
       "id": "home",
       "name": "Kitchen, street and ballad",
       "months": "Any day",
-      "blurb": "Songs in Judeo-Spanish and Castilian sung outside the synagogue."
+      "blurb": "Songs in Judeo-Spanish and Castilian sung outside the synagogue.",
+      "name_es": "Cocina, calle y romance",
+      "months_es": "Cualquier día",
+      "blurb_es": "Canciones en judeoespañol y en castellano, cantadas fuera de la sinagoga.",
+      "name_lad": "Kuzina, kaye i romansa",
+      "months_lad": "Kualker dia",
+      "blurb_lad": "Kantikas en djudeo-espanyol i en kasteyano, kantadas afuera del kal."
     }
   ],
   "stations": [
@@ -33,7 +51,11 @@
       "lon": -80.19,
       "open": true,
       "note": "Songs that Miami's Sephardi families still sing at home, in Ladino, Haketía or Hebrew, will air here once they are recorded with the families' permission.",
-      "programs": []
+      "programs": [],
+      "region_es": "Florida",
+      "note_es": "Aquí sonarán las canciones que las familias sefardíes de Miami todavía cantan en casa, en ladino, haketía o hebreo, cuando se graben con el permiso de las familias.",
+      "region_lad": "Florida",
+      "note_lad": "Aki se van a oyir las kantikas ke las famiyas sefaradis de Miami ainda kantan en kaza, en ladino, haketía o ebreo, kuando las enregistremos kon la permision de las famiyas."
     },
     {
       "id": "andalusia",
@@ -54,9 +76,21 @@
           "credit": "Emilio Villalba",
           "source": "https://commons.wikimedia.org/wiki/File:Romance_de_Abenamar._M%C3%BAsica_sefard%C3%AD._Emilio_Villalba_%26_Sephardica.webm",
           "audio": "audio/andalus-abenamar.mp3",
-          "dur": 170
+          "dur": 170,
+          "lang_es": "castellano",
+          "recorded_es": "Sevilla, 2019",
+          "performer_es": "Sephardica: Ángeles Núñez (voz), Emilio Villalba (guitarra renacentista), Sara Marina (bendir)",
+          "note_es": "Un romance fronterizo de las guerras de Castilla contra Granada en el siglo XV, impreso por primera vez en el XVI. El rey Juan pregunta al moro Abenámar por los palacios que ve y luego corteja a Granada como si fuera una novia. La ciudad le responde que ya está casada. Romances como este salieron al exilio con los sefardíes, y muchos aún se cantaban en Tetuán y en Salónica en el siglo XX.",
+          "lang_lad": "kasteyano",
+          "recorded_lad": "Sevilia, 2019",
+          "performer_lad": "Sephardica: Ángeles Núñez (boz), Emilio Villalba (gitara del Renasimiento), Sara Marina (bendir)",
+          "note_lad": "Una romansa de la frontera, de las gerras de Kastiya kontra Granada en el siglo 15, estampada por la primera vez en el siglo 16. El rey Juan le demanda al moro Abenámar por los palasios ke ve, i despues le aze la kortez a Granada komo si fuera una novia. La sivdad le responde ke ya esta kazada. Romansas komo esta salieron al dezterro kon los sefaradis, i munchas se kantavan ainda en Tetuan i en Saloniko en el siglo 20."
         }
-      ]
+      ],
+      "city_es": "Andalucía",
+      "region_es": "Antes de 1492",
+      "city_lad": "Andaluzia",
+      "region_lad": "Antes de 1492"
     },
     {
       "id": "tangier",
@@ -77,13 +111,21 @@
           "pair": {
             "station": "jerusalem",
             "program": "kolnidre-jerusalem",
-            "label": "Hear it in Jerusalem"
+            "label": "Hear it in Jerusalem",
+            "label_es": "Escúchalo en Jerusalén",
+            "label_lad": "Oyelo en Yerushalayim"
           },
           "license": "CC BY-SA 3.0",
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Kol_Nidre_-_1785178_KOLTANGIR.ogg",
           "audio": "audio/tangier-kolnidre.mp3",
-          "dur": 167
+          "dur": 167,
+          "lang_es": "arameo",
+          "recorded_es": "Tánger, principios de los años sesenta, grabado por Abraham Pinto",
+          "note_es": "La declaración que abre la víspera de Yom Kipur. La comunidad de Tánger hablaba haketía, el judeoespañol del norte de Marruecos, y sus melodías de sinagoga se parecían mucho a las de Tetuán. Compárala con la versión sefardí de Jerusalén, al otro extremo del dial.",
+          "lang_lad": "arameo",
+          "recorded_lad": "Tanjer, empesijo de los anyos 1960, enregistrado por Abraham Pinto",
+          "note_lad": "La deklarasion ke avre la noche de Kipur. La komunidad de Tanjer avlava haketía, el djudeo-espanyol del norte de Maroko, i sus melodias del kal se pareservan muncho a las de Tetuan. Kompara kon la version sefaradi de Yerushalayim, en el otro kavo del kuadrante."
         },
         {
           "id": "omer-tangier",
@@ -99,9 +141,21 @@
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Counting_of_the_Omer,_Morocco,_Tangier.ogg",
           "audio": "audio/tangier-omer.mp3",
-          "dur": 61
+          "dur": 61,
+          "title_es": "Cuenta del Ómer",
+          "lang_es": "hebreo",
+          "recorded_es": "Tánger, principios de los años sesenta, grabado por Abraham Pinto",
+          "note_es": "Cada noche durante 49 días, desde la segunda noche de Pésaj hasta Shavuot, se cuenta el día en voz alta con una bendición. Esta es la melodía de Tánger para la cuenta.",
+          "title_lad": "Kuento del Omer",
+          "lang_lad": "ebreo",
+          "recorded_lad": "Tanjer, empesijo de los anyos 1960, enregistrado por Abraham Pinto",
+          "note_lad": "Kada noche, por 49 dias, dezde la segunda noche de Pesah asta Shavuot, se kuenta el dia en boz alta kon una berahá. Esta es la melodia de Tanjer para el kuento."
         }
-      ]
+      ],
+      "city_es": "Tánger",
+      "region_es": "Norte de Marruecos",
+      "city_lad": "Tanjer",
+      "region_lad": "Norte de Maroko"
     },
     {
       "id": "morocco",
@@ -123,9 +177,19 @@
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Chad_Gadya_931083_478490_yc-00467-rel_a_01.ogg",
           "audio": "audio/morocco-chadgadya.mp3",
-          "dur": 93
+          "dur": 93,
+          "lang_es": "hebreo y árabe marroquí",
+          "recorded_es": "Jerusalén, 19 de abril de 1973",
+          "note_es": "La canción acumulativa que cierra el Séder, sobre un cabrito comprado por dos monedas. Las familias marroquíes la cantaban verso a verso en hebreo y después en judeoárabe, para que todos en la mesa la entendieran. Las familias de habla ladina hacían lo mismo en judeoespañol.",
+          "lang_lad": "ebreo i arabo de Maroko",
+          "recorded_lad": "Yerushalayim, 19 de avril 1973",
+          "note_lad": "La kantika ke se va engrandesiendo i ke serra el Seder, de un kavretiko merkado por dos monedas. Las famiyas de Maroko la kantavan vierso por vierso en ebreo i despues en djudeo-arabo, para ke todos en la meza la entendieran. Las famiyas ke avlavan ladino azian lo mizmo en djudeo-espanyol."
         }
-      ]
+      ],
+      "city_es": "Marruecos",
+      "region_es": "Hebreo y judeoárabe",
+      "city_lad": "Maroko",
+      "region_lad": "Ebreo i djudeo-arabo"
     },
     {
       "id": "amsterdam",
@@ -147,9 +211,17 @@
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Ahot_Ketana_-_1765168_AHOT.ogg",
           "audio": "audio/amsterdam-ahot.mp3",
-          "dur": 72
+          "dur": 72,
+          "lang_es": "hebreo",
+          "recorded_es": "Años cincuenta",
+          "note_es": "Un poema de Abraham Hazán Gerondí, de Girona, en Cataluña (siglo XIII). En el rito sefardí abre el servicio de la noche de Rosh Hashaná, y cada estrofa termina pidiendo que acaben el año viejo y sus maldiciones. Cardozo nació en Ámsterdam en 1914, fue jazán en Surinam desde 1939 y después, durante décadas, en Shearith Israel de Nueva York. Su voz lleva la tradición de Ámsterdam al otro lado del Atlántico.",
+          "lang_lad": "ebreo",
+          "recorded_lad": "Anyos 1950",
+          "note_lad": "Un poema de Abraham Hazan Gerondi, de Girona, en Katalunya (siglo 13). En el minhag sefaradi avre la orasion de la noche de Rosh Ashana, i kada kopla se eskapa demandando ke se eskape el anyo viejo kon sus maldisiones. Cardozo nasio en Amsterdam en 1914, fue hazan en Surinam dezde 1939 i despues, por munchos anyos, en Shearith Israel de Nueva York. Su boz yeva la tradision de Amsterdam al otro lado del Atlantiko."
         }
-      ]
+      ],
+      "region_es": "Españoles y portugueses",
+      "region_lad": "Espanyoles i portugezes"
     },
     {
       "id": "tunis",
@@ -170,15 +242,27 @@
           "pair": {
             "station": "chalcis",
             "program": "baryohai-chalcis",
-            "label": "Hear it in Chalcis"
+            "label": "Hear it in Chalcis",
+            "label_es": "Escúchalo en Calcis",
+            "label_lad": "Oyelo en Halkis"
           },
           "license": "CC BY-SA 3.0",
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Bar_Yohay_-_Tunis.ogg",
           "audio": "audio/tunis-baryohai.mp3",
-          "dur": 165
+          "dur": 165,
+          "lang_es": "hebreo",
+          "recorded_es": "1966",
+          "note_es": "Un himno a Rabí Shimón bar Yojai de Shimón Labi, un cabalista que salió de España de niño y vivió en Fez y en Trípoli en el siglo XVI. Se canta en Lag BaÓmer en todo el norte de África y el Mediterráneo. Los judíos griegos de Calcis cantaban las mismas palabras con su propia melodía.",
+          "lang_lad": "ebreo",
+          "recorded_lad": "1966",
+          "note_lad": "Un himno a Rabi Shimon bar Yohai de Shimon Lavi, un kabalista ke salio de Espanya de chiko i bivio en Fez i en Tripoli en el siglo 16. Se kanta en Lag baOmer en toda la Afrika del Norte i el Mediteraneo. Los djudios gregos de Halkis kantavan las mizmas palavras kon su propia melodia."
         }
-      ]
+      ],
+      "city_es": "Túnez",
+      "region_es": "Norte de África",
+      "city_lad": "Tunez",
+      "region_lad": "Afrika del Norte"
     },
     {
       "id": "djerba",
@@ -200,9 +284,19 @@
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Eftach_Pi_Be_Rina_-_Gerba_Version.ogg",
           "audio": "audio/djerba-eftach.mp3",
-          "dur": 217
+          "dur": 217,
+          "lang_es": "hebreo",
+          "performer_es": "Comunidad de Djerba",
+          "recorded_es": "1968, grabado por Leo Levi",
+          "note_es": "Una canción de Lag BaÓmer en la tradición de Djerba. En Lag BaÓmer todavía llegan peregrinos a la sinagoga de El Ghriba, en la isla, una de las más antiguas de África.",
+          "lang_lad": "ebreo",
+          "performer_lad": "Komunidad de Djerba",
+          "recorded_lad": "1968, enregistrado por Leo Levi",
+          "note_lad": "Una kantika de Lag baOmer en la tradision de Djerba. En Lag baOmer ainda vienen romeros al kal de El Ghriba, en la izla, uno de los mas viejos de Afrika."
         }
-      ]
+      ],
+      "region_es": "Sur de Túnez",
+      "region_lad": "Sur de Tunez"
     },
     {
       "id": "larissa",
@@ -224,9 +318,19 @@
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_El_Nora_Alila_-_Greek_version_-_1785182_larisa.ogg",
           "audio": "audio/larissa-nora.mp3",
-          "dur": 75
+          "dur": 75,
+          "lang_es": "hebreo",
+          "recorded_es": "Larisa, 1970, grabado por Amnon Shiloah",
+          "note_es": "Moisés ibn Ezra escribió este poema en Granada hacia el año 1100. Se canta en Neilá, la hora final de Yom Kipur, «cuando se cierran las puertas». Nueve siglos después se grabó en un pueblo griego, con una melodía de la comunidad local.",
+          "lang_lad": "ebreo",
+          "recorded_lad": "Larisa, 1970, enregistrado por Amnon Shiloah",
+          "note_lad": "Moshe ibn Ezra eskrivio este poema en Granada serka del anyo 1100. Se kanta en Neilá, la ultima ora de Kipur, «kuando se serran las puertas». Nueve siglos despues lo enregistraron en una sivdad de Gresia, kon una melodia de la komunidad del lugar."
         }
-      ]
+      ],
+      "city_es": "Larisa",
+      "region_es": "Tesalia",
+      "city_lad": "Larisa",
+      "region_lad": "Tesalia"
     },
     {
       "id": "salonica",
@@ -248,7 +352,15 @@
           "credit": "Emilio Villalba",
           "source": "https://commons.wikimedia.org/wiki/File:La_cantiga_de_fuego._M%C3%BAsica_sefard%C3%AD._Emilio_Villalba_%26_Sephardica.webm",
           "audio": "audio/salonica-fuego.mp3",
-          "dur": 210
+          "dur": 210,
+          "lang_es": "judeoespañol",
+          "recorded_es": "Sevilla, 2018",
+          "performer_es": "Sephardica: Ángeles Núñez (voz), Emilio Villalba (laúd), Sara Marina (darbuka)",
+          "note_es": "Una copla sobre el Gran Incendio de Salónica del 18 de agosto de 1917, que empezó un sábado por la tarde y quemó la mayor parte de los barrios judíos. Sus versos siguen el fuego de calle en calle y cuentan de las familias que se quedaron sin casa. Hay muchas versiones. Los emigrantes de Salónica ya la grababan en Estados Unidos en 1924.",
+          "lang_lad": "djudeo-espanyol",
+          "recorded_lad": "Sevilia, 2018",
+          "performer_lad": "Sephardica: Ángeles Núñez (boz), Emilio Villalba (laud), Sara Marina (darbuka)",
+          "note_lad": "Una kopla sovre el Grande Fuego de Saloniko del 18 de agosto 1917, ke empeso un Shabat a la tadre i kemo la mayor parte de los kuartieres djudios. Sus koplas siguen el fuego de kaye en kaye i kuentan de las famiyas ke kedaron sin kaza. Ay munchas versiones. Los emigrantes de Saloniko ya la enregistravan en los Estados Unidos en 1924."
         },
         {
           "id": "sihu-salonica",
@@ -262,15 +374,27 @@
           "pair": {
             "station": "bulgaria",
             "program": "sihu-bulgaria",
-            "label": "Hear the Ladino version"
+            "label": "Hear the Ladino version",
+            "label_es": "Escucha la versión en ladino",
+            "label_lad": "Oye la version en ladino"
           },
           "license": "CC BY-SA 3.0",
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Sihu_Leimi_-_Greek_version_-_1765169_sadikario.ogg",
           "audio": "audio/salonica-sihu.mp3",
-          "dur": 34
+          "dur": 34,
+          "lang_es": "hebreo",
+          "recorded_es": "Tel Aviv, 1976, grabado por Shoshana Weich-Shahak",
+          "note_es": "Un himno de las Altas Fiestas con la melodía de Salónica, grabado a un salonicense en Israel. La versión búlgara, una emisora más al este, se canta en judeoespañol.",
+          "lang_lad": "ebreo",
+          "recorded_lad": "Tel Aviv, 1976, enregistrado por Shoshana Weich-Shahak",
+          "note_lad": "Un himno de Rosh Ashana i Kipur kon la melodia de Saloniko, enregistrado de un saloniklí en Israel. La version de Bulgaria, una estasion mas al este, se kanta en djudeo-espanyol."
         }
-      ]
+      ],
+      "city_es": "Salónica",
+      "region_es": "Macedonia otomana",
+      "city_lad": "Saloniko",
+      "region_lad": "Makedonia otomana"
     },
     {
       "id": "bulgaria",
@@ -290,15 +414,25 @@
           "pair": {
             "station": "salonica",
             "program": "sihu-salonica",
-            "label": "Hear it in Salonica"
+            "label": "Hear it in Salonica",
+            "label_es": "Escúchalo en Salónica",
+            "label_lad": "Oyelo en Saloniko"
           },
           "license": "CC BY-SA 3.0",
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Sihu_Leimi_-_Bulgarian_version_in_Ladino_-_1765170_BELLA.ogg",
           "audio": "audio/bulgaria-sihu.mp3",
-          "dur": 76
+          "dur": 76,
+          "lang_es": "judeoespañol",
+          "recorded_es": "Jaffa, 1978, grabado por Shoshana Weich-Shahak",
+          "note_es": "El mismo himno de las Altas Fiestas, cantado en judeoespañol. Las traducciones al ladino de las oraciones hebreas permitían que quienes no leían hebreo, sobre todo las mujeres, las cantaran en casa y entendieran cada palabra.",
+          "lang_lad": "djudeo-espanyol",
+          "recorded_lad": "Yafo, 1978, enregistrado por Shoshana Weich-Shahak",
+          "note_lad": "El mizmo himno de Rosh Ashana i Kipur, kantado en djudeo-espanyol. Las traduksiones en ladino de las orasiones en ebreo dejavan a los ke no meldavan ebreo, sovre todo a las mujeres, kantarlas en kaza i entender kada palavra."
         }
-      ]
+      ],
+      "region_es": "Cantado en ladino",
+      "region_lad": "Kantado en ladino"
     },
     {
       "id": "chalcis",
@@ -319,15 +453,27 @@
           "pair": {
             "station": "tunis",
             "program": "baryohai-tunis",
-            "label": "Hear it in Tunis"
+            "label": "Hear it in Tunis",
+            "label_es": "Escúchalo en Túnez",
+            "label_lad": "Oyelo en Tunez"
           },
           "license": "CC BY-SA 3.0",
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Bar_Yohay_-_Greece.ogg",
           "audio": "audio/chalcis-baryohai.mp3",
-          "dur": 108
+          "dur": 108,
+          "lang_es": "hebreo",
+          "recorded_es": "Calcis, 1970",
+          "note_es": "Calcis tuvo una de las comunidades judías más antiguas de Europa: judíos romaniotas de habla griega, asentados mucho antes de que llegaran los sefardíes. Adoptaron este himno sefardí y lo cantaron con su propia melodía. Compárala con la versión de Túnez.",
+          "lang_lad": "ebreo",
+          "recorded_lad": "Halkis, 1970",
+          "note_lad": "Halkis tuvo una de las komunidades djudias mas viejas de la Evropa: djudios romaniotes ke avlavan grego, aposentados muncho antes ke vinieran los sefaradis. Tomaron este himno sefaradi i lo kantaron kon su propia melodia. Kompara kon la version de Tunez."
         }
-      ]
+      ],
+      "city_es": "Calcis",
+      "region_es": "Eubea, Grecia",
+      "city_lad": "Halkis",
+      "region_lad": "Evia, Gresia"
     },
     {
       "id": "istanbul",
@@ -351,10 +497,24 @@
           "dur": 154,
           "food": {
             "id": "almodrote",
-            "label": "Cook it: Almodrote de berendjena"
-          }
+            "label": "Cook it: Almodrote de berendjena",
+            "label_es": "Cocínalo: Almodrote de berendjena",
+            "label_lad": "Gizalo: Almodrote de berendjena"
+          },
+          "lang_es": "judeoespañol",
+          "recorded_es": "Sevilla, 2019",
+          "performer_es": "Sephardica: Ángeles Núñez (voz y pandereta), Emilio Villalba (guitarra renacentista), Sara Marina (pandero cuadrado)",
+          "note_es": "Coplas que enumeran una tras otra las maneras de cocinar la berenjena, la verdura preferida de las cocinas sefardíes otomanas. Nadie sabe quién las escribió ni dónde. Elena Romero incluyó la canción en su antología de coplas sefardíes de 1988. El almodrote, un gratinado de berenjena y queso, está en La Meza de Oy, el almanaque de recetas de Sephardi Spaces.",
+          "lang_lad": "djudeo-espanyol",
+          "recorded_lad": "Sevilia, 2019",
+          "performer_lad": "Sephardica: Ángeles Núñez (boz i pandero), Emilio Villalba (gitara del Renasimiento), Sara Marina (pandero kuadrado)",
+          "note_lad": "Koplas ke kuentan, una detras de otra, las maneras de gizar la berendjena, la zarzavata mas kerida de las kuzinas sefaradis otomanas. Naide no save ken las eskrivio ni ande. Elena Romero metio la kantika en su antolojia de koplas sefaradis de 1988. El almodrote, de berendjena i kezo, esta en La Meza de Oy, el almanak de komidas de Sephardi Spaces."
         }
-      ]
+      ],
+      "city_es": "Estambul",
+      "region_es": "Judeoespañol otomano",
+      "city_lad": "Kushta",
+      "region_lad": "Djudeo-espanyol otomano"
     },
     {
       "id": "jerusalem",
@@ -375,13 +535,23 @@
           "pair": {
             "station": "tangier",
             "program": "kolnidre-tangier",
-            "label": "Hear it in Tangier"
+            "label": "Hear it in Tangier",
+            "label_es": "Escúchalo en Tánger",
+            "label_lad": "Oyelo en Tanjer"
           },
           "license": "CC BY-SA 3.0",
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Kol_Nidre_-_1785179_KOLSEFARAD.ogg",
           "audio": "audio/jerusalem-kolnidre.mp3",
-          "dur": 109
+          "dur": 109,
+          "lang_es": "arameo",
+          "performer_es": "Jazán Moshe Ner-Gaon",
+          "recorded_es": "Jerusalén, 1986, grabado por Chaim Avitan",
+          "note_es": "La melodía sefardí de Jerusalén, la tradición que se formó en la Ciudad Vieja entre familias venidas del Imperio otomano, del norte de África y de Siria. Compárala con Tánger, cerca del extremo oeste del dial.",
+          "lang_lad": "arameo",
+          "performer_lad": "Hazan Moshe Ner-Gaon",
+          "recorded_lad": "Yerushalayim, 1986, enregistrado por Chaim Avitan",
+          "note_lad": "La melodia sefaradi de Yerushalayim, la tradision ke se formo en la Sivdad Vieja entre famiyas venidas de las tierras otomanas, de la Afrika del Norte i de Siria. Kompara kon Tanjer, serka del kavo del oeste del kuadrante."
         },
         {
           "id": "adon",
@@ -397,7 +567,15 @@
           "credit": "National Library of Israel",
           "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Adon_HaSelihot_-_1765167_adon.ogg",
           "audio": "audio/jerusalem-adon.mp3",
-          "dur": 96
+          "dur": 96,
+          "lang_es": "hebreo",
+          "performer_es": "Congregación de la sinagoga Ades",
+          "recorded_es": "Jerusalén, 1982, grabado por Chana England",
+          "note_es": "Durante todo el mes de Elul, los sefardíes se levantan antes del amanecer para cantar selijot, oraciones de perdón. Aquí canta junta toda la congregación de la sinagoga Ades, fundada en 1901 por judíos de Alepo.",
+          "lang_lad": "ebreo",
+          "performer_lad": "Kehilá del kal Ades",
+          "recorded_lad": "Yerushalayim, 1982, enregistrado por Chana England",
+          "note_lad": "Todo el mes de Elul, los sefaradis se alevantan antes del amaneser para kantar selihot, orasiones de perdon. Aki kanta endjuntos toda la kehilá del kal Ades, fondado en 1901 por djudios de Aleppo."
         },
         {
           "id": "shir",
@@ -413,9 +591,23 @@
           "credit": "A0 (Wikimedia Commons)",
           "source": "https://commons.wikimedia.org/wiki/File:Q_Song-C02_A0.oga",
           "audio": "audio/jerusalem-shir.mp3",
-          "dur": 170
+          "dur": 170,
+          "title_es": "Cantar de los Cantares, capítulo 2",
+          "lang_es": "hebreo",
+          "performer_es": "Colaborador A0 de Wikimedia Commons",
+          "recorded_es": "Sin fecha",
+          "note_es": "El Cantar de los Cantares entonado con la cantilación sefardí de Jerusalén, los signos musicales impresos encima y debajo de cada palabra. Se lee durante Pésaj, y muchos sefardíes también lo cantan cada viernes antes de Shabat.",
+          "title_lad": "Kantar de los Kantares, kapitolo 2",
+          "lang_lad": "ebreo",
+          "performer_lad": "Kontribuidor A0 de Wikimedia Commons",
+          "recorded_lad": "Sin data",
+          "note_lad": "El Kantar de los Kantares kantado kon los teamim sefaradis de Yerushalayim, los sinyales de muzika estampados enriva i abasho de kada palavra. Se melda en Pesah, i munchos sefaradis lo kantan tambien kada viernes antes de Shabat."
         }
-      ]
+      ],
+      "city_es": "Jerusalén",
+      "region_es": "Sefardí de Jerusalén",
+      "city_lad": "Yerushalayim",
+      "region_lad": "Sefaradi de Yerushalayim"
     }
   ],
   "offair": [
@@ -425,14 +617,20 @@
         {
           "name": "Isaac Algazi",
           "note": "Izmir cantor and a star of the 1920s gramophone, in Turkish and Ladino",
-          "q": "Isaac Algazi Ladino"
+          "q": "Isaac Algazi Ladino",
+          "note_es": "Jazán de Esmirna y estrella del gramófono en los años veinte, en turco y en ladino",
+          "note_lad": "Hazan de Izmir i estreya del gramofon en los anyos 1920, en turko i en ladino"
         },
         {
           "name": "Victoria Hazan",
           "note": "Ladino and Turkish songs from Izmir, recorded in New York",
-          "q": "Victoria Hazan Ladino"
+          "q": "Victoria Hazan Ladino",
+          "note_es": "Canciones en ladino y en turco de Esmirna, grabadas en Nueva York",
+          "note_lad": "Kantikas en ladino i en turko de Izmir, enregistradas en Nueva York"
         }
-      ]
+      ],
+      "group_es": "Discos otomanos de 78 rpm",
+      "group_lad": "Diskos otomanos de 78"
     },
     {
       "group": "Voices of today",
@@ -440,51 +638,75 @@
         {
           "name": "Flory Jagoda",
           "note": "Sarajevo-born keeper of Bosnian Sephardi song",
-          "q": "Flory Jagoda"
+          "q": "Flory Jagoda",
+          "note_es": "Nacida en Sarajevo, guardiana de la canción sefardí de Bosnia",
+          "note_lad": "Nasida en Saray, guadradora de la kantika sefaradi de Bosna"
         },
         {
           "name": "Yasmin Levy",
           "note": "Ladino song with flamenco, from Jerusalem",
-          "q": "Yasmin Levy Ladino"
+          "q": "Yasmin Levy Ladino",
+          "note_es": "Canción en ladino con flamenco, desde Jerusalén",
+          "note_lad": "Kantika en ladino kon flamenko, de Yerushalayim"
         },
         {
           "name": "Mor Karbasi",
           "note": "Ladino and Haketía, Moroccan and Iranian roots",
-          "q": "Mor Karbasi"
+          "q": "Mor Karbasi",
+          "note_es": "Ladino y haketía, con raíces marroquíes e iraníes",
+          "note_lad": "Ladino i haketía, kon raizes de Maroko i de Iran"
         },
         {
           "name": "Françoise Atlan",
           "note": "Judeo-Spanish and Andalusian repertoire",
-          "q": "Françoise Atlan sefarad"
+          "q": "Françoise Atlan sefarad",
+          "note_es": "Repertorio judeoespañol y andalusí",
+          "note_lad": "Repertorio djudeo-espanyol i andaluz"
         },
         {
           "name": "Savina Yannatou",
           "note": "Spring in Salonika, songs of the city",
-          "q": "Savina Yannatou Spring in Salonika"
+          "q": "Savina Yannatou Spring in Salonika",
+          "note_es": "Primavera en Salónica, canciones de la ciudad",
+          "note_lad": "Primavera en Saloniko, kantikas de la sivdad"
         },
         {
           "name": "Sarah Aroeste",
           "note": "Ladino songwriting from New York",
-          "q": "Sarah Aroeste"
+          "q": "Sarah Aroeste",
+          "note_es": "Canciones nuevas en ladino desde Nueva York",
+          "note_lad": "Kantikas muevas en ladino de Nueva York"
         }
-      ]
+      ],
+      "group_es": "Voces de hoy",
+      "group_lad": "Bozes de oy"
     }
   ],
   "archives": [
     {
       "name": "Jewish Music Research Centre",
       "note": "Hebrew University of Jerusalem",
-      "url": "https://jewish-music.huji.ac.il/"
+      "url": "https://jewish-music.huji.ac.il/",
+      "name_es": "Centro de Investigación de Música Judía",
+      "note_es": "Universidad Hebrea de Jerusalén",
+      "name_lad": "Sentro de Investigasion de la Muzika Djudia",
+      "note_lad": "Universita Ebrea de Yerushalayim"
     },
     {
       "name": "Sephardic Studies Program",
       "note": "University of Washington",
-      "url": "https://jewishstudies.washington.edu/"
+      "url": "https://jewishstudies.washington.edu/",
+      "name_es": "Programa de Estudios Sefardíes",
+      "note_es": "Universidad de Washington",
+      "name_lad": "Programa de Estudios Sefaradis",
+      "note_lad": "Universita de Washington"
     },
     {
       "name": "Salonica in American Sephardic song",
       "note": "UCLA Herb Alpert School of Music",
-      "url": "https://schoolofmusic.ucla.edu/20th-century-events-in-salonica-retold-in-american-sephardic-song"
+      "url": "https://schoolofmusic.ucla.edu/20th-century-events-in-salonica-retold-in-american-sephardic-song",
+      "name_es": "Salónica en la canción sefardí de Estados Unidos",
+      "name_lad": "Saloniko en la kantika sefaradi de Amerika"
     }
   ]
 }
