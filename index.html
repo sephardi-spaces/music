@@ -122,8 +122,9 @@ h1 .lit { color: var(--accent); }
 .knobs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 .kbtn { border: 1px solid var(--cab-line); background: var(--cab-2); color: var(--cab-ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-family: var(--f-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
 .kbtn:hover { border-color: var(--cab-muted); }
-.power { background: var(--glow); color: var(--glass-ink); border-color: var(--glow); font-weight: 500; }
-.set.on .power { background: transparent; color: var(--glow); }
+.playbtn { background: var(--glow); color: var(--glass-ink); border-color: var(--glow); font-weight: 500; font-size: .84rem; padding: 10px 20px; }
+.playbtn:hover { background: var(--glow-hi); border-color: var(--glow-hi); }
+.playbtn[aria-pressed="true"] { background: transparent; color: var(--glow); }
 .vol { display: flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cab-muted); }
 .vol input { width: 90px; accent-color: var(--glow); }
 .prog { display: grid; grid-template-columns: 3.4em 1fr 3.4em; gap: 10px; align-items: center; font-family: var(--f-mono); font-size: .7rem; color: var(--cab-muted); font-variant-numeric: tabular-nums; }
@@ -237,7 +238,8 @@ footer p { max-width: 72ch; margin: 0 0 6px; }
         <button type="button" class="kbtn" id="west" aria-label="Previous station to the west">◂ <span id="t-west">West</span></button>
         <button type="button" class="kbtn" id="east" aria-label="Next station to the east"><span id="t-east">East</span> ▸</button>
         <label class="vol" for="vol"><span id="t-vol">Vol</span> <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8"></label>
-        <button type="button" class="kbtn power" id="power" aria-pressed="false">Switch on</button>
+        <button type="button" class="kbtn playbtn" id="playbtn" aria-pressed="false"><span id="playico" aria-hidden="true">▶</span> <span id="t-play">Play</span></button>
+        <button type="button" class="kbtn" id="stop"><span aria-hidden="true">■</span> <span id="t-stop">Stop</span></button>
       </div>
     </div>
     <div class="prog" aria-hidden="true"><span id="tcur">0:00</span><div class="bar" id="bar"><i id="barfill"></i></div><span id="tdur">0:00</span></div>
@@ -278,38 +280,38 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const T = {
   en: { eyebrow: "Sephardi Spaces · Music", lede: "Recordings from across the Sephardi world on one radio dial. It runs west to east, from Miami to Jerusalem, like the routes in the Atlas. Drag it or use the arrows, and listen to the static between the cities.",
-    hint: "Drag to tune", west: "West", east: "East", vol: "Vol", on: "Switch on", off: "Switch off",
+    hint: "Drag to tune", west: "West", east: "East", vol: "Vol", play: "Play", pause: "Pause", stop: "Stop",
     listings: "Listings", listingsLede: "By the Hebrew calendar. Choose a recording and the dial travels to it.",
     offT: "Not on the dial yet", offLede: "Only recordings that are in the public domain or under an open licence play on this dial. These singers and archives are still copyrighted or held elsewhere, so they open in a new tab.",
     rights: "Every recording here names its performer, the person who recorded it, its licence and its source file on Wikimedia Commons. The files were converted to MP3 and brought to an even loudness. Nothing else was changed.",
     draft: "Prototype for Sephardi Spaces. Not yet published on sepharad.miami.edu.",
     performer: "Performer", recorded: "Recorded", language: "Language", occasion: "Occasion",
-    onair: "On air", tuned: "Tuned", between: "Between stations", offLamp: "Radio off", source: "Source file",
+    onair: "On air", tuned: "Tuned", between: "Between stations", offLamp: "Stopped", source: "Source file",
     youtube: "Search on YouTube", archives: "Archives to explore", openTitle: "This frequency is open",
     wanted: "Songs we hope to record here:", wantedList: ["Lullabies (kantikas de kuna)", "Wedding songs", "Romances in Haketía and Ladino", "Holiday songs at the family table"],
-    switchHint: "Switch the radio on to listen.", contentNote: "" },
+    switchHint: "Press Play to listen.", contentNote: "" },
   es: { eyebrow: "Sephardi Spaces · Música", lede: "Grabaciones de todo el mundo sefardí en un solo dial de radio. Va de oeste a este, de Miami a Jerusalén, como las rutas del Atlas. Arrástralo o usa las flechas, y escucha la estática entre una ciudad y otra.",
-    hint: "Arrastra para sintonizar", west: "Oeste", east: "Este", vol: "Vol", on: "Encender", off: "Apagar",
+    hint: "Arrastra para sintonizar", west: "Oeste", east: "Este", vol: "Vol", play: "Reproducir", pause: "Pausa", stop: "Detener",
     listings: "Programación", listingsLede: "Según el calendario hebreo. Elige una grabación y el dial viaja hasta ella.",
     offT: "Todavía fuera del dial", offLede: "En este dial solo suenan grabaciones de dominio público o con licencia abierta. Estos cantantes y archivos tienen derechos reservados o están en otros sitios, así que se abren en una pestaña nueva.",
     rights: "Cada grabación indica su intérprete, quién la grabó, su licencia y su archivo de origen en Wikimedia Commons. Los archivos se convirtieron a MP3 y se igualó su volumen. No se cambió nada más.",
     draft: "Prototipo para Sephardi Spaces. Aún no publicado en sepharad.miami.edu.",
     performer: "Intérprete", recorded: "Grabación", language: "Lengua", occasion: "Ocasión",
-    onair: "En el aire", tuned: "Sintonizado", between: "Entre emisoras", offLamp: "Radio apagada", source: "Archivo de origen",
+    onair: "En el aire", tuned: "Sintonizado", between: "Entre emisoras", offLamp: "Detenida", source: "Archivo de origen",
     youtube: "Buscar en YouTube", archives: "Archivos para explorar", openTitle: "Esta frecuencia está libre",
     wanted: "Canciones que esperamos grabar aquí:", wantedList: ["Canciones de cuna (kantikas de kuna)", "Canciones de boda", "Romances en haketía y ladino", "Canciones de fiesta en la mesa familiar"],
-    switchHint: "Enciende la radio para escuchar.", contentNote: "" },
+    switchHint: "Pulsa Reproducir para escuchar.", contentNote: "" },
   lad: { eyebrow: "Sephardi Spaces · Muzika", lede: "Enregistramientos de todo el mundo sefaradí en un solo kuadrante de radio. Va del oeste al este, de Miami a Yerushalayim, komo las rutas del Atlas. Arrastralo o uza las flechas, i oye el ruido entre las sivdades.",
-    hint: "Arrasta para sintonizar", west: "Oeste", east: "Este", vol: "Vol", on: "Aksende", off: "Amata",
+    hint: "Arrasta para sintonizar", west: "Oeste", east: "Este", vol: "Vol", play: "Tanyer", pause: "Pauza", stop: "Parar",
     listings: "Programa", listingsLede: "Segun el kalendario ebreo. Eskoje un enregistramiento i el kuadrante viaja asta el.",
     offT: "Ainda no en el kuadrante", offLede: "En este kuadrante solo se oyen enregistramientos ke son del domeno publiko o kon lisensia avierta. Estos kantadores i arshivos tienen derechos o estan en otros lugares, ansina ke se avren en una pestanya nueva.",
     rights: "Kada enregistramiento dize su kantador, ken lo enregistro, su lisensia i su dosya orijinala en Wikimedia Commons. Las dosyas fueron trokadas a MP3 kon el mizmo volumen. No se troko otra koza.",
     draft: "Prototipo para Sephardi Spaces. Ainda no publikado en sepharad.miami.edu. Teksto en ladino por revizar.",
     performer: "Kantador", recorded: "Enregistrado", language: "Lingua", occasion: "Okazion",
-    onair: "En el aire", tuned: "Sintonizado", between: "Entre estasiones", offLamp: "Radio amatada", source: "Dosya orijinala",
+    onair: "En el aire", tuned: "Sintonizado", between: "Entre estasiones", offLamp: "Parada", source: "Dosya orijinala",
     youtube: "Bushkar en YouTube", archives: "Arshivos para eksplorar", openTitle: "Esta frekuensia esta libre",
     wanted: "Kantikas ke keremos enregistrar aki:", wantedList: ["Kantikas de kuna", "Kantikas de boda", "Romansas en haketía i ladino", "Kantikas de fiesta en la meza de famiya"],
-    switchHint: "Aksende la radio para oyir.", contentNote: "" }
+    switchHint: "Aprieta Tanyer para oyir.", contentNote: "" }
 };
 let lang = "en";
 try { const s = localStorage.getItem("ondas-lang"); if (s && T[s]) lang = s; } catch (e) {}
@@ -331,7 +333,7 @@ let DATA, ST = [];
 /* The text in a chosen language: stations.json stores "note", "note_es", "note_lad" and so on. */
 const L = (o, k) => (o ? (o[k + "_" + lang] ?? o[k] ?? "") : "");
 const occName = id => L((DATA.occasions || []).find(o => o.id === id), "name");
-let pos = 0, nearest = 0, locked = -1, powered = false, sweeping = false;
+let pos = 0, nearest = 0, locked = -1, powered = false, sweeping = false, sweepTarget = -1;
 const progIdx = {};
 const audio = $("audio");
 let ctx = null, gMusic, gNoise, gWhistle, osc, master, noiseSrc;
@@ -417,8 +419,6 @@ function initAudio() {
   try {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     master = ctx.createGain(); master.gain.value = +$("vol").value; master.connect(ctx.destination);
-    const src = ctx.createMediaElementSource(audio);
-    gMusic = ctx.createGain(); gMusic.gain.value = 0; src.connect(gMusic).connect(master);
     const len = ctx.sampleRate * 3, buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
     let last = 0;
     for (let k = 0; k < len; k++) {
@@ -437,13 +437,15 @@ function initAudio() {
 }
 function mix(strength, d) {
   const open = ST[nearest] && !ST[nearest].programs.length;
-  if (!ctx) { audio.volume = powered ? Math.max(0, Math.min(1, +$("vol").value * strength * strength)) : 0; return; }
+  // music: the recording plays directly; its volume follows how well the needle is tuned
+  const arriving = !sweeping || nearest === sweepTarget;
+  audio.volume = powered && arriving ? Math.max(0, Math.min(1, +$("vol").value * Math.pow(strength, 1.6))) : 0;
+  if (!ctx) return;
   const now = ctx.currentTime, k = 0.05;
-  const music = powered ? Math.pow(strength, 1.6) : 0;
-  const noise = powered ? 0.035 + 0.3 * (1 - strength) + (open && strength > 0 ? 0.04 : 0) : 0;
+  // static only while the needle is between stations
+  const noise = powered ? 0.22 * (1 - strength) + (open && strength > 0 ? 0.03 : 0) : 0;
   let wh = 0;
   if (powered && d > 0.04 && d < 0.34) wh = 0.03 * Math.sin(Math.PI * (d - 0.04) / 0.3);
-  gMusic.gain.setTargetAtTime(music, now, k);
   gNoise.gain.setTargetAtTime(noise, now, k);
   gWhistle.gain.setTargetAtTime(wh, now, k);
   osc.frequency.setTargetAtTime(90 + 4600 * d, now, 0.03);
@@ -452,14 +454,37 @@ function mix(strength, d) {
 function setPower(on) {
   powered = on;
   $("set").classList.toggle("on", on);
-  $("power").setAttribute("aria-pressed", String(on));
-  $("power").textContent = on ? t("off") : t("on");
-  if (on) {
-    initAudio();
-    if (ctx && ctx.state === "suspended") ctx.resume();
-    if (locked >= 0) play(locked);
-  } else { audio.pause(); }
+  if (on) { initAudio(); if (ctx && ctx.state === "suspended") ctx.resume(); }
+  else audio.pause();
   setPos(pos);
+  updateButtons();
+}
+function updateButtons() {
+  const b = $("playbtn");
+  b.setAttribute("aria-pressed", String(powered));
+  $("playico").textContent = powered ? "❚❚" : "▶";
+  $("t-play").textContent = powered ? t("pause") : t("play");
+  $("t-stop").textContent = t("stop");
+}
+/* Starts a recording right away, inside the click, so every browser allows the sound. */
+function startNow(i) {
+  const p = currentProgram(i);
+  if (!p) return;
+  if (audio.dataset.id !== p.id) { audio.src = p.audio; audio.dataset.id = p.id; }
+  audio.play().catch(() => {});
+}
+function pressPlay() {
+  if (powered) { setPower(false); return; }        // the same button pauses
+  let i = nearest;
+  if (!ST[i].programs.length) i = ST.findIndex((s, k) => k > i && s.programs.length);   // Miami has no recordings yet
+  setPower(true);
+  if (Math.abs(pos - XS[i]) > 1) { cancelAnimationFrame(sweepRaf); sweeping = false; locked = -2; setPos(XS[i]); }
+  startNow(i); renderCard(); renderGuideState();
+}
+function pressStop() {
+  setPower(false);
+  try { audio.currentTime = 0; } catch (e) {}
+  $("barfill").style.width = "0%"; $("tcur").textContent = "0:00";
 }
 
 /* ---------- travelling the dial ---------- */
@@ -469,7 +494,8 @@ function sweepTo(i, after) {
   const from = pos, to = XS[i], dist = Math.abs(to - from);
   if (reduced || dist < 2) { sweeping = false; locked = -2; setPos(to); after && after(); return; }
   const dur = Math.min(2600, 500 + dist * 1.1), t0 = performance.now();
-  sweeping = true;
+  sweeping = true; sweepTarget = i;
+  setPos(from);   // silence the new song until the needle reaches its station
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const step = now => {
     const x = Math.min(1, (now - t0) / dur);
@@ -482,12 +508,14 @@ function sweepTo(i, after) {
 function goStation(i, prog) {
   if (prog !== undefined) progIdx[ST[i].id] = prog;
   if (!powered) setPower(true);
+  startNow(i);
   if (i === nearest && Math.abs(pos - XS[i]) < 2) { renderCard(); play(i); return; }
   sweepTo(i);
 }
 function hop(dir) {
   let i = dir > 0 ? XS.findIndex(x => x > pos + 1) : XS.map((x, k) => x < pos - 1 ? k : -1).filter(k => k >= 0).pop();
   if (i === undefined || i < 0) i = dir > 0 ? XS.length - 1 : 0;
+  if (powered) startNow(i);
   sweepTo(i);
 }
 
@@ -562,7 +590,7 @@ function applyLang() {
   const map = { "t-eyebrow": "eyebrow", "t-lede": "lede", "t-hint": "hint", "t-west": "west", "t-east": "east", "t-vol": "vol",
     "t-listings": "listings", "t-listings-lede": "listingsLede", "t-off": "offT", "t-off-lede": "offLede", "t-rights": "rights" };
   for (const id in map) $(id).textContent = t(map[id]);
-  $("power").textContent = powered ? t("off") : t("on");
+  updateButtons();
   buildScale(); renderGuide(); renderGuideState(); renderCard(); renderOff(); setPos(pos);
 }
 
@@ -604,7 +632,7 @@ function bindDial() {
     else if (k === "ArrowLeft" || k === "ArrowDown") { e.preventDefault(); e.shiftKey ? setPos(pos - 8) : hop(-1); }
     else if (k === "Home") { e.preventDefault(); sweepTo(0); }
     else if (k === "End") { e.preventDefault(); sweepTo(ST.length - 1); }
-    else if (k === " " || k === "Enter") { e.preventDefault(); setPower(!powered); }
+    else if (k === " " || k === "Enter") { e.preventDefault(); pressPlay(); }
   });
 }
 
@@ -612,8 +640,9 @@ function bind() {
   bindDial();
   $("west").onclick = () => hop(-1);
   $("east").onclick = () => hop(1);
-  $("power").onclick = () => setPower(!powered);
-  $("vol").oninput = e => { if (master) master.gain.value = +e.target.value; else setPos(pos); };
+  $("playbtn").onclick = pressPlay;
+  $("stop").onclick = pressStop;
+  $("vol").oninput = e => { if (master) master.gain.value = +e.target.value; setPos(pos); };
   document.querySelectorAll(".langs button").forEach(b => b.onclick = () => {
     lang = b.dataset.lang; try { localStorage.setItem("ondas-lang", lang); } catch (e) {} applyLang();
   });
