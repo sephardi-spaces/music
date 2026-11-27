@@ -1,0 +1,490 @@
+{
+  "occasions": [
+    {
+      "id": "yamim",
+      "name": "High Holy Days",
+      "months": "Elul – Tishri",
+      "blurb": "Penitential nights in Elul, then Rosh Hashanah and Yom Kippur."
+    },
+    {
+      "id": "pesach",
+      "name": "Pesach and the Omer",
+      "months": "Nisan – Iyar",
+      "blurb": "The Seder, the Song of Songs, and the 49 evenings of counting."
+    },
+    {
+      "id": "lag",
+      "name": "Lag BaOmer",
+      "months": "18 Iyar",
+      "blurb": "Bonfires and pilgrimages to the tombs of sages."
+    },
+    {
+      "id": "home",
+      "name": "Kitchen, street and ballad",
+      "months": "Any day",
+      "blurb": "Songs in Judeo-Spanish and Castilian sung outside the synagogue."
+    }
+  ],
+  "stations": [
+    {
+      "id": "miami",
+      "city": "Miami",
+      "region": "Florida",
+      "lon": -80.19,
+      "open": true,
+      "note": "Songs that Miami's Sephardi families still sing at home, in Ladino, Haketía or Hebrew, will air here once they are recorded with the families' permission.",
+      "programs": []
+    },
+    {
+      "id": "andalusia",
+      "city": "Andalusia",
+      "region": "Before 1492",
+      "lon": -5.98,
+      "programs": [
+        {
+          "id": "abenamar",
+          "title": "Romance de Abenámar",
+          "lang": "Castilian",
+          "occasion": "home",
+          "performer": "Sephardica: Ángeles Núñez (voice), Emilio Villalba (Renaissance guitar), Sara Marina (bendir)",
+          "recorded": "Seville, 2019",
+          "year": 2019,
+          "note": "A frontier ballad from the Castilian wars against Granada in the 1400s, first printed in the 1500s. King Juan asks the Moor Abenámar about the palaces he sees, then courts Granada as if she were a bride. The city answers that she is already married. Spanish romances like this went into exile with the Sephardim, and versions of many were still sung in Tetuán and Salonica in the twentieth century.",
+          "license": "CC BY 3.0",
+          "credit": "Emilio Villalba",
+          "source": "https://commons.wikimedia.org/wiki/File:Romance_de_Abenamar._M%C3%BAsica_sefard%C3%AD._Emilio_Villalba_%26_Sephardica.webm",
+          "audio": "audio/andalus-abenamar.mp3",
+          "dur": 170
+        }
+      ]
+    },
+    {
+      "id": "tangier",
+      "city": "Tangier",
+      "region": "Northern Morocco",
+      "lon": -5.81,
+      "programs": [
+        {
+          "id": "kolnidre-tangier",
+          "title": "Kol Nidre",
+          "script": "כל נדרי",
+          "lang": "Aramaic",
+          "occasion": "yamim",
+          "performer": "Chaim Cohen",
+          "recorded": "Tangier, early 1960s, by Abraham Pinto",
+          "year": 1961,
+          "note": "The declaration that opens the eve of Yom Kippur. Tangier's community spoke Haketía, the Judeo-Spanish of northern Morocco, and its synagogue melodies stayed close to those of Tetuán. Compare the Jerusalem Sephardi version at the far end of the dial.",
+          "pair": {
+            "station": "jerusalem",
+            "program": "kolnidre-jerusalem",
+            "label": "Hear it in Jerusalem"
+          },
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Kol_Nidre_-_1785178_KOLTANGIR.ogg",
+          "audio": "audio/tangier-kolnidre.mp3",
+          "dur": 167
+        },
+        {
+          "id": "omer-tangier",
+          "title": "Counting of the Omer",
+          "script": "ספירת העומר",
+          "lang": "Hebrew",
+          "occasion": "pesach",
+          "performer": "Haim Hacohen",
+          "recorded": "Tangier, early 1960s, by Abraham Pinto",
+          "year": 1961,
+          "note": "Each evening for 49 days, from the second night of Pesach to Shavuot, the day is counted aloud with a blessing. This is the Tangier melody for the count.",
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Counting_of_the_Omer,_Morocco,_Tangier.ogg",
+          "audio": "audio/tangier-omer.mp3",
+          "dur": 61
+        }
+      ]
+    },
+    {
+      "id": "morocco",
+      "city": "Morocco",
+      "region": "Hebrew and Judeo-Arabic",
+      "lon": -5,
+      "programs": [
+        {
+          "id": "chadgadya",
+          "title": "Chad Gadya",
+          "script": "חד גדיא",
+          "lang": "Hebrew and Moroccan Arabic",
+          "occasion": "pesach",
+          "performer": "Yosef Elbaz",
+          "recorded": "Jerusalem, 19 April 1973",
+          "year": 1973,
+          "note": "The cumulative song that closes the Seder, about a little goat bought for two coins. Moroccan families sang it line by line in Hebrew and then in Judeo-Arabic, so that everyone at the table understood. Ladino-speaking families did the same in Judeo-Spanish.",
+          "license": "Public domain",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Chad_Gadya_931083_478490_yc-00467-rel_a_01.ogg",
+          "audio": "audio/morocco-chadgadya.mp3",
+          "dur": 93
+        }
+      ]
+    },
+    {
+      "id": "amsterdam",
+      "city": "Amsterdam",
+      "region": "Spanish and Portuguese",
+      "lon": 4.9,
+      "programs": [
+        {
+          "id": "ahot",
+          "title": "Ahot Ketana",
+          "script": "אחות קטנה",
+          "lang": "Hebrew",
+          "occasion": "yamim",
+          "performer": "Abraham Lopes Cardozo",
+          "recorded": "1950s",
+          "year": 1955,
+          "note": "A poem by Abraham Hazzan Gerondi of Girona, in Catalonia (13th century). In the Sephardi rite it opens the evening service of Rosh Hashanah, and each verse ends with a prayer that the old year and its curses end. Cardozo was born in Amsterdam in 1914, served as hazzan in Suriname from 1939, and then for decades at Shearith Israel in New York. His voice carries the Amsterdam tradition across the Atlantic.",
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Ahot_Ketana_-_1765168_AHOT.ogg",
+          "audio": "audio/amsterdam-ahot.mp3",
+          "dur": 72
+        }
+      ]
+    },
+    {
+      "id": "tunis",
+      "city": "Tunis",
+      "region": "Tunisia",
+      "lon": 10.18,
+      "programs": [
+        {
+          "id": "baryohai-tunis",
+          "title": "Bar Yohai",
+          "script": "בר יוחאי",
+          "lang": "Hebrew",
+          "occasion": "lag",
+          "performer": "Nathan Cohen",
+          "recorded": "1966",
+          "year": 1966,
+          "note": "A hymn to Rabbi Shimon bar Yohai by Shimon Lavi, a kabbalist who left Spain as a child and lived in Fez and Tripoli in the 1500s. It is sung on Lag BaOmer across North Africa and the Mediterranean. The Greek Jews of Chalcis sang the same words to their own tune.",
+          "pair": {
+            "station": "chalcis",
+            "program": "baryohai-chalcis",
+            "label": "Hear it in Chalcis"
+          },
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Bar_Yohay_-_Tunis.ogg",
+          "audio": "audio/tunis-baryohai.mp3",
+          "dur": 165
+        }
+      ]
+    },
+    {
+      "id": "djerba",
+      "city": "Djerba",
+      "region": "Southern Tunisia",
+      "lon": 10.86,
+      "programs": [
+        {
+          "id": "eftach",
+          "title": "Eftach Pi BeRina",
+          "script": "אפתח פי ברנה",
+          "lang": "Hebrew",
+          "occasion": "lag",
+          "performer": "Djerba community",
+          "recorded": "1968, by Leo Levi",
+          "year": 1968,
+          "note": "A Lag BaOmer song in the Djerba tradition. On Lag BaOmer, pilgrims still come to the El Ghriba synagogue on the island, one of the oldest in Africa.",
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Eftach_Pi_Be_Rina_-_Gerba_Version.ogg",
+          "audio": "audio/djerba-eftach.mp3",
+          "dur": 217
+        }
+      ]
+    },
+    {
+      "id": "larissa",
+      "city": "Larissa",
+      "region": "Thessaly",
+      "lon": 22.42,
+      "programs": [
+        {
+          "id": "nora",
+          "title": "El Nora Alila",
+          "script": "אל נורא עלילה",
+          "lang": "Hebrew",
+          "occasion": "yamim",
+          "performer": "Itzhak Meizan",
+          "recorded": "Larissa, 1970, by Amnon Shiloah",
+          "year": 1970,
+          "note": "Moses ibn Ezra wrote this poem in Granada around 1100. It is sung at Ne'ila, the closing hour of Yom Kippur, \"as the gates are closing.\" Nine centuries later it was recorded in a Greek town, in a melody of the local community.",
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_El_Nora_Alila_-_Greek_version_-_1785182_larisa.ogg",
+          "audio": "audio/larissa-nora.mp3",
+          "dur": 75
+        }
+      ]
+    },
+    {
+      "id": "salonica",
+      "city": "Salonica",
+      "region": "Ottoman Macedonia",
+      "lon": 22.94,
+      "programs": [
+        {
+          "id": "fuego",
+          "title": "La cantiga del fuego",
+          "incipit": "Día de Shabat la tadre…",
+          "lang": "Judeo-Spanish",
+          "occasion": "home",
+          "performer": "Sephardica: Ángeles Núñez (voice), Emilio Villalba (lute), Sara Marina (darbuka)",
+          "recorded": "Seville, 2018",
+          "year": 2018,
+          "note": "A copla about the Great Fire of Salonica on 18 August 1917, which began on a Saturday afternoon and burned most of the Jewish quarters. Its verses follow the fire from street to street and tell of families left homeless. Many versions exist. Salonican emigrants were already recording it in the United States in 1924.",
+          "license": "CC BY 3.0",
+          "credit": "Emilio Villalba",
+          "source": "https://commons.wikimedia.org/wiki/File:La_cantiga_de_fuego._M%C3%BAsica_sefard%C3%AD._Emilio_Villalba_%26_Sephardica.webm",
+          "audio": "audio/salonica-fuego.mp3",
+          "dur": 210
+        },
+        {
+          "id": "sihu-salonica",
+          "title": "Sihu Leimi",
+          "lang": "Hebrew",
+          "occasion": "yamim",
+          "performer": "Yaakov Zadikario",
+          "recorded": "Tel Aviv, 1976, by Shoshana Weich-Shahak",
+          "year": 1976,
+          "note": "A hymn of the High Holy Days in the Salonica melody, recorded from a Salonican in Israel. The Bulgarian version, one station east, is sung in Judeo-Spanish.",
+          "pair": {
+            "station": "bulgaria",
+            "program": "sihu-bulgaria",
+            "label": "Hear the Ladino version"
+          },
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Sihu_Leimi_-_Greek_version_-_1765169_sadikario.ogg",
+          "audio": "audio/salonica-sihu.mp3",
+          "dur": 34
+        }
+      ]
+    },
+    {
+      "id": "bulgaria",
+      "city": "Bulgaria",
+      "region": "Sung in Ladino",
+      "lon": 23.32,
+      "programs": [
+        {
+          "id": "sihu-bulgaria",
+          "title": "Sihu Leimi",
+          "lang": "Judeo-Spanish",
+          "occasion": "yamim",
+          "performer": "Bella Bachar",
+          "recorded": "Jaffa, 1978, by Shoshana Weich-Shahak",
+          "year": 1978,
+          "note": "The same High Holy Days hymn, sung in Judeo-Spanish. Ladino translations of Hebrew prayers let people who did not read Hebrew, women above all, sing them at home and understand every word.",
+          "pair": {
+            "station": "salonica",
+            "program": "sihu-salonica",
+            "label": "Hear it in Salonica"
+          },
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Sihu_Leimi_-_Bulgarian_version_in_Ladino_-_1765170_BELLA.ogg",
+          "audio": "audio/bulgaria-sihu.mp3",
+          "dur": 76
+        }
+      ]
+    },
+    {
+      "id": "chalcis",
+      "city": "Chalcis",
+      "region": "Euboea, Greece",
+      "lon": 23.6,
+      "programs": [
+        {
+          "id": "baryohai-chalcis",
+          "title": "Bar Yohai",
+          "script": "בר יוחאי",
+          "lang": "Hebrew",
+          "occasion": "lag",
+          "performer": "Menashe Cohen",
+          "recorded": "Chalcis, 1970",
+          "year": 1970,
+          "note": "Chalcis had one of the oldest Jewish communities in Europe: Greek-speaking Romaniote Jews, settled long before the Sephardim arrived. They took up this Sephardi hymn and sang it to their own tune. Compare the Tunis version.",
+          "pair": {
+            "station": "tunis",
+            "program": "baryohai-tunis",
+            "label": "Hear it in Tunis"
+          },
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Bar_Yohay_-_Greece.ogg",
+          "audio": "audio/chalcis-baryohai.mp3",
+          "dur": 108
+        }
+      ]
+    },
+    {
+      "id": "istanbul",
+      "city": "Istanbul",
+      "region": "Ottoman Judeo-Spanish",
+      "lon": 28.98,
+      "programs": [
+        {
+          "id": "berenjena",
+          "title": "Los guisados de la berenjena",
+          "lang": "Judeo-Spanish",
+          "occasion": "home",
+          "performer": "Sephardica: Ángeles Núñez (voice and tambourine), Emilio Villalba (Renaissance guitar), Sara Marina (square frame drum)",
+          "recorded": "Seville, 2019",
+          "year": 2019,
+          "note": "Coplas that list one way after another to cook eggplant, the favourite vegetable of Ottoman Sephardi kitchens. Nobody knows who wrote them or where. Elena Romero included the song in her 1988 anthology of Sephardi coplas. The almodrote, an eggplant and cheese bake, is in La Meza de Oy, the Sephardi Spaces recipe almanac.",
+          "license": "CC BY 3.0",
+          "credit": "Emilio Villalba",
+          "source": "https://commons.wikimedia.org/wiki/File:Los_guisados_de_la_berengena._M%C3%BAsica_sefard%C3%AD._Emilio_Villalba_%26_Sephardica.webm",
+          "audio": "audio/east-berenjena.mp3",
+          "dur": 154,
+          "food": {
+            "id": "almodrote",
+            "label": "Cook it: Almodrote de berendjena"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jerusalem",
+      "city": "Jerusalem",
+      "region": "Sephardi-Jerusalem",
+      "lon": 35.21,
+      "programs": [
+        {
+          "id": "kolnidre-jerusalem",
+          "title": "Kol Nidre",
+          "script": "כל נדרי",
+          "lang": "Aramaic",
+          "occasion": "yamim",
+          "performer": "Hazzan Moshe Ner-Gaon",
+          "recorded": "Jerusalem, 1986, by Chaim Avitan",
+          "year": 1986,
+          "note": "The Sephardi-Jerusalem melody, the tradition that took shape in the Old City among families from the Ottoman lands, North Africa and Syria. Compare Tangier, near the western end of the dial.",
+          "pair": {
+            "station": "tangier",
+            "program": "kolnidre-tangier",
+            "label": "Hear it in Tangier"
+          },
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Kol_Nidre_-_1785179_KOLSEFARAD.ogg",
+          "audio": "audio/jerusalem-kolnidre.mp3",
+          "dur": 109
+        },
+        {
+          "id": "adon",
+          "title": "Adon HaSelihot",
+          "script": "אדון הסליחות",
+          "lang": "Hebrew",
+          "occasion": "yamim",
+          "performer": "Congregation of the Ades synagogue",
+          "recorded": "Jerusalem, 1982, by Chana England",
+          "year": 1982,
+          "note": "Sephardim rise before dawn through the month of Elul to sing selihot, prayers for forgiveness. This is the whole congregation of the Ades synagogue, founded in 1901 by Jews from Aleppo, singing together.",
+          "license": "CC BY-SA 3.0",
+          "credit": "National Library of Israel",
+          "source": "https://commons.wikimedia.org/wiki/File:The_National_Library_of_Israel_-_Adon_HaSelihot_-_1765167_adon.ogg",
+          "audio": "audio/jerusalem-adon.mp3",
+          "dur": 96
+        },
+        {
+          "id": "shir",
+          "title": "Song of Songs, chapter 2",
+          "script": "שיר השירים",
+          "lang": "Hebrew",
+          "occasion": "pesach",
+          "performer": "Wikimedia Commons contributor A0",
+          "recorded": "Undated",
+          "year": null,
+          "note": "The Song of Songs chanted with Sephardi-Jerusalem cantillation, the musical signs printed above and below each word. It is read during Pesach, and many Sephardim also sing it every Friday before Shabbat.",
+          "license": "CC BY-SA 3.0",
+          "credit": "A0 (Wikimedia Commons)",
+          "source": "https://commons.wikimedia.org/wiki/File:Q_Song-C02_A0.oga",
+          "audio": "audio/jerusalem-shir.mp3",
+          "dur": 170
+        }
+      ]
+    }
+  ],
+  "offair": [
+    {
+      "group": "Ottoman 78s",
+      "items": [
+        {
+          "name": "Isaac Algazi",
+          "note": "Izmir cantor and a star of the 1920s gramophone, in Turkish and Ladino",
+          "q": "Isaac Algazi Ladino"
+        },
+        {
+          "name": "Victoria Hazan",
+          "note": "Ladino and Turkish songs from Izmir, recorded in New York",
+          "q": "Victoria Hazan Ladino"
+        }
+      ]
+    },
+    {
+      "group": "Voices of today",
+      "items": [
+        {
+          "name": "Flory Jagoda",
+          "note": "Sarajevo-born keeper of Bosnian Sephardi song",
+          "q": "Flory Jagoda"
+        },
+        {
+          "name": "Yasmin Levy",
+          "note": "Ladino song with flamenco, from Jerusalem",
+          "q": "Yasmin Levy Ladino"
+        },
+        {
+          "name": "Mor Karbasi",
+          "note": "Ladino and Haketía, Moroccan and Iranian roots",
+          "q": "Mor Karbasi"
+        },
+        {
+          "name": "Françoise Atlan",
+          "note": "Judeo-Spanish and Andalusian repertoire",
+          "q": "Françoise Atlan sefarad"
+        },
+        {
+          "name": "Savina Yannatou",
+          "note": "Spring in Salonika, songs of the city",
+          "q": "Savina Yannatou Spring in Salonika"
+        },
+        {
+          "name": "Sarah Aroeste",
+          "note": "Ladino songwriting from New York",
+          "q": "Sarah Aroeste"
+        }
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "name": "Jewish Music Research Centre",
+      "note": "Hebrew University of Jerusalem",
+      "url": "https://jewish-music.huji.ac.il/"
+    },
+    {
+      "name": "Sephardic Studies Program",
+      "note": "University of Washington",
+      "url": "https://jewishstudies.washington.edu/"
+    },
+    {
+      "name": "Salonica in American Sephardic song",
+      "note": "UCLA Herb Alpert School of Music",
+      "url": "https://schoolofmusic.ucla.edu/20th-century-events-in-salonica-retold-in-american-sephardic-song"
+    }
+  ]
+}

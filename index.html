@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ondas de Sefarad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@500&display=swap">
+<style>
+/* Layout: one valve-radio set across the page (a sliding tuning drum under a fixed needle, ordered west to east),
+   then the station card beside a printed program listing, then the stations not yet on the dial. */
+:root {
+  --bg: #e5e9ed;
+  --paper: #f7f9fb;
+  --ink: #1a2028;
+  --ink-2: #3a4451;
+  --muted: #66727f;
+  --line: #cdd5dd;
+  --accent: #285fbf;
+  --accent-wash: rgba(40, 95, 191, .09);
+  /* the radio set keeps one look in both themes */
+  --cab: #141b23;
+  --cab-2: #1c2631;
+  --cab-line: #2d3b48;
+  --cab-ink: #dfe6ec;
+  --cab-muted: #8d9cab;
+  --glow: #f2c062;
+  --glow-hi: #ffe1a1;
+  --glass-off: #2b2a26;
+  --glass-ink: #2c1c07;
+  --needle: #e2472b;
+  --eye: #5fe08d;
+  --eye-dark: #0d2a19;
+
+  --f-display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-hebrew: "Frank Ruhl Libre", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1015; --paper: #141a21; --ink: #e5eaef; --ink-2: #bfc8d2; --muted: #8a96a3; --line: #252f3a;
+    --accent: #7ba6f3; --accent-wash: rgba(123, 166, 243, .12);
+    --cab: #19222c; --cab-2: #212c38; --cab-line: #33424f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1015; --paper: #141a21; --ink: #e5eaef; --ink-2: #bfc8d2; --muted: #8a96a3; --line: #252f3a;
+  --accent: #7ba6f3; --accent-wash: rgba(123, 166, 243, .12);
+  --cab: #19222c; --cab-2: #212c38; --cab-line: #33424f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .02em; }
+
+/* ---------- masthead ---------- */
+.top { padding-block: 28px 22px; }
+.top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.eyebrow { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.langs { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+.langs button { border: 0; background: none; padding: 3px 11px; border-radius: 999px; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; cursor: pointer; color: var(--muted); }
+.langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(3rem, 9vw, 6.4rem); line-height: .86; letter-spacing: .01em; text-transform: uppercase; margin: 14px 0 12px; text-wrap: balance; }
+h1 .lit { color: var(--accent); }
+.lede { max-width: 62ch; margin: 0; color: var(--ink-2); font-size: 1.06rem; }
+
+/* ---------- the radio set ---------- */
+.set { background: var(--cab); color: var(--cab-ink); border-block: 1px solid var(--cab-line); }
+.set-in { padding-block: 22px 20px; display: grid; gap: 16px; }
+.dial {
+  position: relative; height: 136px; border-radius: 10px; overflow: hidden; cursor: grab; touch-action: pan-y;
+  background: var(--glass-off); box-shadow: inset 0 0 0 1px #000, inset 0 2px 14px rgba(0,0,0,.7);
+  transition: background .6s ease; user-select: none; -webkit-user-select: none;
+}
+.dial:active { cursor: grabbing; }
+.set.on .dial { background: radial-gradient(120% 140% at 50% 55%, var(--glow-hi) 0%, var(--glow) 55%, #c98d2c 100%); }
+.scale { position: absolute; inset: 0 auto 0 0; will-change: transform; }
+.ticks { position: absolute; top: 34px; height: 16px; opacity: .55;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 25px); color: var(--cab-muted); }
+.set.on .ticks { color: var(--glass-ink); }
+.st { position: absolute; top: 0; bottom: 0; width: 0; }
+.st > * { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; }
+.st .lon { top: 12px; font-family: var(--f-mono); font-size: .64rem; letter-spacing: .04em; color: var(--cab-muted); }
+.st .tk { top: 30px; width: 2px; height: 26px; background: var(--cab-muted); }
+.st .nm { top: 62px; font-family: var(--f-display); font-weight: 800; font-size: 1.32rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cab-ink); opacity: .55; transition: opacity .2s, color .2s; }
+.st .rg { top: 92px; font-family: var(--f-mono); font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cab-muted); }
+.st.open .nm { font-style: italic; }
+.sea { position: absolute; top: 66px; transform: translateX(-50%); font-family: var(--f-body); font-style: italic; font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cab-muted); opacity: .7; white-space: nowrap; }
+.set.on .sea { color: rgba(44, 28, 7, .55); }
+.set.on .st .lon, .set.on .st .rg { color: rgba(44, 28, 7, .7); }
+.set.on .st .tk { background: var(--glass-ink); }
+.set.on .st .nm { color: var(--glass-ink); opacity: .62; }
+.st.here .nm { opacity: 1 !important; }
+.set.on .st.here .nm { text-shadow: 0 0 12px rgba(255, 240, 200, .9); }
+.needle { position: absolute; top: 6px; bottom: 6px; left: 50%; width: 3px; margin-left: -1.5px; background: var(--needle); border-radius: 2px; box-shadow: 0 0 6px rgba(226, 71, 43, .6); pointer-events: none; }
+.glass { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 38%, rgba(0,0,0,.18)),
+              linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0) 14%, rgba(0,0,0,0) 86%, rgba(0,0,0,.55)); }
+.dial-hint { position: absolute; right: 12px; bottom: 8px; font-family: var(--f-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cab-muted); pointer-events: none; transition: opacity .4s; }
+.set.on .dial-hint { color: rgba(44, 28, 7, .55); }
+.dial.touched .dial-hint { opacity: 0; }
+
+.panel { display: grid; grid-template-columns: auto 1fr auto; gap: 18px 22px; align-items: center; }
+.eye { width: 54px; height: 54px; border-radius: 50%; position: relative; --w: 90deg;
+  background: conic-gradient(from calc(-1 * var(--w)), var(--eye-dark) 0 calc(2 * var(--w)), #1f6b3e calc(2 * var(--w)), var(--eye) 60%, #1f6b3e);
+  box-shadow: 0 0 0 4px #0a0f14, 0 0 0 5px var(--cab-line); filter: saturate(.15) brightness(.5); transition: filter .4s; }
+.set.on .eye { filter: none; box-shadow: 0 0 0 4px #0a0f14, 0 0 0 5px var(--cab-line), 0 0 18px rgba(95, 224, 141, .35); }
+.eye::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: #0a0f14; }
+.readout { min-width: 0; }
+.freq { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .1em; color: var(--glow); }
+.rcity { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1; text-transform: uppercase; letter-spacing: .04em; }
+.rnow { font-size: .95rem; color: var(--cab-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.knobs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.kbtn { border: 1px solid var(--cab-line); background: var(--cab-2); color: var(--cab-ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-family: var(--f-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+.kbtn:hover { border-color: var(--cab-muted); }
+.power { background: var(--glow); color: var(--glass-ink); border-color: var(--glow); font-weight: 500; }
+.set.on .power { background: transparent; color: var(--glow); }
+.vol { display: flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cab-muted); }
+.vol input { width: 90px; accent-color: var(--glow); }
+.prog { display: grid; grid-template-columns: 3.4em 1fr 3.4em; gap: 10px; align-items: center; font-family: var(--f-mono); font-size: .7rem; color: var(--cab-muted); font-variant-numeric: tabular-nums; }
+.prog span:last-child { text-align: right; }
+.bar { height: 4px; background: var(--cab-line); border-radius: 2px; cursor: pointer; position: relative; }
+.bar::before { content: ""; position: absolute; inset: -8px 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--glow); border-radius: 2px; }
+
+/* ---------- station card + listings ---------- */
+.main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; padding-block: 30px 10px; align-items: start; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 24px clamp(18px, 3vw, 30px) 26px; min-width: 0; }
+.c-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.c-city { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .05em; }
+.c-city small { font-family: var(--f-mono); font-weight: 400; font-size: .7rem; letter-spacing: .08em; color: var(--muted); margin-left: 8px; }
+.onair-lamp { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.onair-lamp::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.onair-lamp.live { color: var(--needle); }
+.onair-lamp.live::before { background: var(--needle); box-shadow: 0 0 8px var(--needle); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.tabs button { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 4px 12px; cursor: pointer; font-family: var(--f-mono); font-size: .72rem; color: var(--ink-2); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.script { font-family: var(--f-hebrew); font-size: 1.7rem; line-height: 1.2; color: var(--ink-2); margin-top: 18px; direction: rtl; text-align: left; unicode-bidi: plaintext; }
+.c-title { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 4.4vw, 2.9rem); line-height: .95; text-transform: uppercase; letter-spacing: .015em; margin: 6px 0 4px; text-wrap: balance; }
+.script + .c-title { margin-top: 2px; }
+.c-title:first-child { margin-top: 18px; }
+.incipit { font-style: italic; color: var(--ink-2); margin: 0 0 4px; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 16px 0; font-size: .95rem; }
+.meta dt { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .3em; }
+.meta dd { margin: 0; min-width: 0; }
+.note { margin: 0; max-width: 64ch; }
+.pair { margin-top: 18px; border: 1px dashed var(--accent); background: var(--accent-wash); color: var(--accent); border-radius: 8px; padding: 9px 14px; cursor: pointer; font-family: var(--f-mono); font-size: .76rem; letter-spacing: .04em; display: inline-flex; gap: 8px; align-items: center; }
+.pair:hover { border-style: solid; }
+a.pair { text-decoration: none; margin-left: 8px; }
+.src { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: .7rem; color: var(--muted); display: flex; gap: 6px 14px; flex-wrap: wrap; }
+.wanted { margin: 14px 0 0; padding-left: 1.1em; }
+.wanted li { margin: 2px 0; }
+
+.guide h2, .off h2 { font-family: var(--f-display); font-weight: 800; font-size: 1.7rem; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 4px; }
+.guide > p { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+.occ { border-top: 2px solid var(--ink); padding-top: 8px; margin-bottom: 20px; }
+.occ-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.occ-h b { font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .05em; }
+.occ-h span { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.occ p { margin: 2px 0 6px; font-size: .88rem; color: var(--muted); }
+.row { display: grid; grid-template-columns: 6.4em minmax(0, 1fr) auto; gap: 10px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px dotted var(--line); padding: 7px 4px; cursor: pointer; }
+.row:hover { background: var(--accent-wash); }
+.row .rc { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.row .rt { font-size: .98rem; min-width: 0; }
+.row .rd { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row.cur .rt { color: var(--accent); font-weight: 600; }
+.row.cur .rc { color: var(--needle); }
+
+/* ---------- off the dial ---------- */
+.off { padding-block: 26px 8px; }
+.off > p { max-width: 64ch; color: var(--ink-2); margin: 0 0 16px; }
+.off-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.off-col h3 { font-family: var(--f-mono); font-weight: 500; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.off-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.off-col li { font-size: .95rem; line-height: 1.35; }
+.off-col li a { font-weight: 600; text-decoration: none; }
+.off-col li a:hover { text-decoration: underline; }
+.off-col li small { display: block; color: var(--muted); font-size: .85rem; }
+footer { padding-block: 26px 40px; color: var(--muted); font-size: .86rem; }
+footer p { max-width: 72ch; margin: 0 0 6px; }
+.draft { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .06em; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .off-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .panel { grid-template-columns: auto 1fr; }
+  .knobs { grid-column: 1 / -1; justify-content: flex-start; }
+  .dial { height: 122px; }
+  .st .nm { font-size: 1.15rem; top: 58px; }
+  .st .rg { top: 84px; }
+  .rcity { font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dial, .eye, .st .nm { transition: none; } }
+</style>
+
+<header class="top wrap">
+  <div class="top-row">
+    <span class="eyebrow" id="t-eyebrow">Sephardi Spaces · Music</span>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="lad" aria-pressed="false">LAD</button>
+    </div>
+  </div>
+  <h1>Ondas de <span class="lit">Sefarad</span></h1>
+  <p class="lede" id="t-lede">Recordings from across the Sephardi world on one radio dial. It runs west to east, from Miami to Jerusalem, like the routes in the Atlas. Drag it or use the arrows, and listen to the static between the cities.</p>
+</header>
+
+<section class="set" id="set" aria-label="Radio">
+  <div class="wrap set-in">
+    <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Tuning dial" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="scale" id="scale"></div>
+      <div class="needle"></div>
+      <div class="glass"></div>
+      <span class="dial-hint" id="t-hint">Drag to tune</span>
+    </div>
+    <div class="panel">
+      <div class="eye" id="eye" aria-hidden="true"></div>
+      <div class="readout" aria-live="polite">
+        <div class="freq" id="freq">22.94° E</div>
+        <div class="rcity" id="rcity">Salonica</div>
+        <div class="rnow" id="rnow"></div>
+      </div>
+      <div class="knobs">
+        <button type="button" class="kbtn" id="west" aria-label="Previous station to the west">◂ <span id="t-west">West</span></button>
+        <button type="button" class="kbtn" id="east" aria-label="Next station to the east"><span id="t-east">East</span> ▸</button>
+        <label class="vol" for="vol"><span id="t-vol">Vol</span> <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8"></label>
+        <button type="button" class="kbtn power" id="power" aria-pressed="false">Switch on</button>
+      </div>
+    </div>
+    <div class="prog" aria-hidden="true"><span id="tcur">0:00</span><div class="bar" id="bar"><i id="barfill"></i></div><span id="tdur">0:00</span></div>
+  </div>
+</section>
+
+<main class="wrap main">
+  <article class="card" id="card" aria-live="polite"></article>
+  <aside class="guide" aria-labelledby="t-listings">
+    <h2 id="t-listings">Listings</h2>
+    <p id="t-listings-lede">By the Hebrew calendar. Choose a recording and the dial travels to it.</p>
+    <div id="guide"></div>
+  </aside>
+</main>
+
+<section class="wrap off" aria-labelledby="t-off">
+  <h2 id="t-off">Not on the dial yet</h2>
+  <p id="t-off-lede">Only recordings that are in the public domain or under an open licence play on this dial. These singers and archives are still copyrighted or held elsewhere, so they open in a new tab.</p>
+  <div class="off-grid" id="offgrid"></div>
+</section>
+
+<footer class="wrap">
+  <p id="t-rights">Every recording here names its performer, the person who recorded it, its licence and its source file on Wikimedia Commons. The files were converted to MP3 and brought to an even loudness. Nothing else was changed.</p>
+</footer>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const STEP = 150;            // px between stations on the drum
+const LOCK = 0.2;            // fraction of STEP within which a station locks
+const ATLANTIC = 1;          // extra drum space for the ocean crossing after the first (American) station
+let XS = [];                 // x position of each station on the drum
+const nearestOf = p => { let b = 0; XS.forEach((x, i) => { if (Math.abs(p - x) < Math.abs(p - XS[b])) b = i; }); return b; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const T = {
+  en: { eyebrow: "Sephardi Spaces · Music", lede: "Recordings from across the Sephardi world on one radio dial. It runs west to east, from Miami to Jerusalem, like the routes in the Atlas. Drag it or use the arrows, and listen to the static between the cities.",
+    hint: "Drag to tune", west: "West", east: "East", vol: "Vol", on: "Switch on", off: "Switch off",
+    listings: "Listings", listingsLede: "By the Hebrew calendar. Choose a recording and the dial travels to it.",
+    offT: "Not on the dial yet", offLede: "Only recordings that are in the public domain or under an open licence play on this dial. These singers and archives are still copyrighted or held elsewhere, so they open in a new tab.",
+    rights: "Every recording here names its performer, the person who recorded it, its licence and its source file on Wikimedia Commons. The files were converted to MP3 and brought to an even loudness. Nothing else was changed.",
+    draft: "Prototype for Sephardi Spaces. Not yet published on sepharad.miami.edu.",
+    performer: "Performer", recorded: "Recorded", language: "Language", occasion: "Occasion",
+    onair: "On air", tuned: "Tuned", between: "Between stations", offLamp: "Radio off", source: "Source file",
+    youtube: "Search on YouTube", archives: "Archives to explore", openTitle: "This frequency is open",
+    wanted: "Songs we hope to record here:", wantedList: ["Lullabies (kantikas de kuna)", "Wedding songs", "Romances in Haketía and Ladino", "Holiday songs at the family table"],
+    switchHint: "Switch the radio on to listen.", contentNote: "" },
+  es: { eyebrow: "Sephardi Spaces · Música", lede: "Grabaciones de todo el mundo sefardí en un solo dial de radio. Va de oeste a este, de Miami a Jerusalén, como las rutas del Atlas. Arrástralo o usa las flechas, y escucha la estática entre una ciudad y otra.",
+    hint: "Arrastra para sintonizar", west: "Oeste", east: "Este", vol: "Vol", on: "Encender", off: "Apagar",
+    listings: "Programación", listingsLede: "Según el calendario hebreo. Elige una grabación y el dial viaja hasta ella.",
+    offT: "Todavía fuera del dial", offLede: "En este dial solo suenan grabaciones de dominio público o con licencia abierta. Estos cantantes y archivos tienen derechos reservados o están en otros sitios, así que se abren en una pestaña nueva.",
+    rights: "Cada grabación indica su intérprete, quién la grabó, su licencia y su archivo de origen en Wikimedia Commons. Los archivos se convirtieron a MP3 y se igualó su volumen. No se cambió nada más.",
+    draft: "Prototipo para Sephardi Spaces. Aún no publicado en sepharad.miami.edu.",
+    performer: "Intérprete", recorded: "Grabación", language: "Lengua", occasion: "Ocasión",
+    onair: "En el aire", tuned: "Sintonizado", between: "Entre emisoras", offLamp: "Radio apagada", source: "Archivo de origen",
+    youtube: "Buscar en YouTube", archives: "Archivos para explorar", openTitle: "Esta frecuencia está libre",
+    wanted: "Canciones que esperamos grabar aquí:", wantedList: ["Canciones de cuna (kantikas de kuna)", "Canciones de boda", "Romances en haketía y ladino", "Canciones de fiesta en la mesa familiar"],
+    switchHint: "Enciende la radio para escuchar.", contentNote: "Las notas de cada canción están por ahora en inglés." },
+  lad: { eyebrow: "Sephardi Spaces · Muzika", lede: "Enregistramientos de todo el mundo sefaradí en un solo kuadrante de radio. Va del oeste al este, de Miami a Yerushalayim, komo las rutas del Atlas. Arrastralo o uza las flechas, i oye el ruido entre las sivdades.",
+    hint: "Arrasta para sintonizar", west: "Oeste", east: "Este", vol: "Vol", on: "Aksende", off: "Amata",
+    listings: "Programa", listingsLede: "Segun el kalendario ebreo. Eskoje un enregistramiento i el kuadrante viaja asta el.",
+    offT: "Ainda no en el kuadrante", offLede: "En este kuadrante solo se oyen enregistramientos ke son del domeno publiko o kon lisensia avierta. Estos kantadores i arshivos tienen derechos o estan en otros lugares, ansina ke se avren en una pestanya nueva.",
+    rights: "Kada enregistramiento dize su kantador, ken lo enregistro, su lisensia i su dosya orijinala en Wikimedia Commons. Las dosyas fueron trokadas a MP3 kon el mizmo volumen. No se troko otra koza.",
+    draft: "Prototipo para Sephardi Spaces. Ainda no publikado en sepharad.miami.edu. Teksto en ladino por revizar.",
+    performer: "Kantador", recorded: "Enregistrado", language: "Lingua", occasion: "Okazion",
+    onair: "En el aire", tuned: "Sintonizado", between: "Entre estasiones", offLamp: "Radio amatada", source: "Dosya orijinala",
+    youtube: "Bushkar en YouTube", archives: "Arshivos para eksplorar", openTitle: "Esta frekuensia esta libre",
+    wanted: "Kantikas ke keremos enregistrar aki:", wantedList: ["Kantikas de kuna", "Kantikas de boda", "Romansas en haketía i ladino", "Kantikas de fiesta en la meza de famiya"],
+    switchHint: "Aksende la radio para oyir.", contentNote: "Las notas de kada kantika estan por agora en inglez." }
+};
+let lang = "en";
+try { const s = localStorage.getItem("ondas-lang"); if (s && T[s]) lang = s; } catch (e) {}
+const qLang = new URLSearchParams(location.search).get("lang"); if (qLang && T[qLang]) lang = qLang;
+const EMBED = window.parent !== window;
+const SITE = {
+  music: { en: "https://sepharad.miami.edu/music/", es: "https://sepharad.miami.edu/es/musica/", lad: "https://sepharad.miami.edu/lad/muzika/" },
+  food: { en: "https://sepharad.miami.edu/food/", es: "https://sepharad.miami.edu/es/comida/", lad: "https://sepharad.miami.edu/lad/komida/" },
+  atlas: { en: "https://sepharad.miami.edu/atlas/", es: "https://sepharad.miami.edu/es/atlas-sefardi/", lad: "https://sepharad.miami.edu/lad/atlas-sefaradi/" }
+};
+const siteUrl = k => SITE[k][lang] || SITE[k].en;
+/* When shown inside a Sephardi Spaces page, tell that page our height, our current #link, and where to scroll. */
+function tellParent(msg) { if (EMBED) try { parent.postMessage(Object.assign({ ss: "music" }, msg), "*"); } catch (e) {} }
+if (EMBED && window.ResizeObserver) new ResizeObserver(() => tellParent({ h: Math.ceil(document.body.getBoundingClientRect().height) })).observe(document.body);
+
+const t = k => (T[lang] && T[lang][k] !== undefined ? T[lang][k] : T.en[k]);
+
+let DATA, ST = [], occName = {};
+let pos = 0, nearest = 0, locked = -1, powered = false, sweeping = false;
+const progIdx = {};
+const audio = $("audio");
+let ctx = null, gMusic, gNoise, gWhistle, osc, master, noiseSrc;
+let lockTimer = null, offTimer = null;
+
+const fmt = s => { if (!isFinite(s)) return "0:00"; s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const fmtLon = l => Math.abs(l).toFixed(2) + "° " + (l < 0 ? "W" : "E");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- build the drum ---------- */
+function buildScale() {
+  const sc = $("scale"); const n = ST.length;
+  XS = ST.map((s, i) => (i + (i > 0 ? ATLANTIC : 0)) * STEP);
+  let h = `<div class="ticks" style="left:${-4 * STEP}px;width:${(n + 8) * STEP}px"></div>`;
+  h += `<div class="sea" style="left:${(XS[0] + XS[1]) / 2}px">Atlantic</div>`;
+  ST.forEach((s, i) => {
+    h += `<div class="st${s.open ? " open" : ""}" id="st-${s.id}" style="left:${XS[i]}px">
+      <span class="lon">${fmtLon(s.lon)}</span><span class="tk"></span>
+      <span class="nm">${esc(s.city)}</span><span class="rg">${esc(s.region)}</span></div>`;
+  });
+  sc.innerHTML = h;
+  $("dial").setAttribute("aria-valuemax", String(n - 1));
+}
+
+function dialW() { return $("dial").clientWidth; }
+
+function setPos(p, fromUser) {
+  const max = XS[XS.length - 1];
+  pos = Math.max(-STEP * 0.45, Math.min(max + STEP * 0.45, p));
+  $("scale").style.transform = `translateX(${dialW() / 2 - pos}px)`;
+  const i = nearestOf(pos);
+  const d = Math.abs(pos - XS[i]) / STEP;
+  const strength = Math.max(0, 1 - d / LOCK);
+  // longitude readout interpolates between neighbouring stations
+  let a = 0; while (a < XS.length - 2 && pos >= XS[a + 1]) a++;
+  const b = Math.min(ST.length - 1, a + 1);
+  const frac = b === a ? 0 : Math.max(0, Math.min(1, (pos - XS[a]) / (XS[b] - XS[a])));
+  const lon = ST[a].lon + (ST[b].lon - ST[a].lon) * frac;
+  $("freq").textContent = fmtLon(lon);
+  if (i !== nearest) { document.querySelector(".st.here")?.classList.remove("here"); nearest = i; renderCard(); }
+  $("st-" + ST[i].id).classList.toggle("here", strength > 0);
+  $("rcity").textContent = strength > 0 ? ST[i].city : t("between");
+  $("eye").style.setProperty("--w", (8 + (1 - strength) * 82) + "deg");
+  const dial = $("dial");
+  dial.setAttribute("aria-valuenow", String(i));
+  dial.setAttribute("aria-valuetext", strength > 0 ? ST[i].city : t("between"));
+  mix(strength, d);
+  if (strength > 0) onLock(i); else onUnlock();
+  updateNow();
+}
+
+/* ---------- locking onto a station ---------- */
+function onLock(i) {
+  clearTimeout(offTimer);
+  if (locked === i) return;
+  locked = i;
+  clearTimeout(lockTimer);
+  if (sweeping) return;
+  lockTimer = setTimeout(() => { if (locked === i && powered) play(i); }, 220);
+  try { history.replaceState(null, "", "#" + ST[i].id); } catch (e) {}
+  tellParent({ hash: ST[i].id });
+}
+function onUnlock() {
+  if (locked === -1) return;
+  locked = -1; clearTimeout(lockTimer);
+  offTimer = setTimeout(() => { if (locked === -1) audio.pause(); }, 1400);
+}
+
+function currentProgram(i) { const s = ST[i]; return s.programs[progIdx[s.id] || 0] || null; }
+
+function play(i) {
+  const p = currentProgram(i);
+  if (!p) { audio.pause(); updateNow(); renderGuideState(); return; }
+  if (audio.dataset.id !== p.id) { audio.src = p.audio; audio.dataset.id = p.id; }
+  if (ctx && ctx.state === "suspended") ctx.resume();
+  audio.play().catch(() => {});
+  renderGuideState();
+}
+
+/* ---------- sound: music, static and the heterodyne whistle ---------- */
+function initAudio() {
+  if (ctx) return;
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = +$("vol").value; master.connect(ctx.destination);
+    const src = ctx.createMediaElementSource(audio);
+    gMusic = ctx.createGain(); gMusic.gain.value = 0; src.connect(gMusic).connect(master);
+    const len = ctx.sampleRate * 3, buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
+    let last = 0;
+    for (let k = 0; k < len; k++) {
+      const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02;
+      let v = last * 1.8 + w * 0.22;
+      if (Math.random() < 0.0005) v += (Math.random() * 2 - 1) * 0.9;   // crackle
+      ch[k] = v;
+    }
+    noiseSrc = ctx.createBufferSource(); noiseSrc.buffer = buf; noiseSrc.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1500; bp.Q.value = 0.55;
+    gNoise = ctx.createGain(); gNoise.gain.value = 0;
+    noiseSrc.connect(bp).connect(gNoise).connect(master); noiseSrc.start();
+    osc = ctx.createOscillator(); osc.type = "sine"; osc.frequency.value = 600;
+    gWhistle = ctx.createGain(); gWhistle.gain.value = 0; osc.connect(gWhistle).connect(master); osc.start();
+  } catch (e) { ctx = null; }
+}
+function mix(strength, d) {
+  const open = ST[nearest] && !ST[nearest].programs.length;
+  if (!ctx) { audio.volume = powered ? Math.max(0, Math.min(1, +$("vol").value * strength * strength)) : 0; return; }
+  const now = ctx.currentTime, k = 0.05;
+  const music = powered ? Math.pow(strength, 1.6) : 0;
+  const noise = powered ? 0.035 + 0.3 * (1 - strength) + (open && strength > 0 ? 0.04 : 0) : 0;
+  let wh = 0;
+  if (powered && d > 0.04 && d < 0.34) wh = 0.03 * Math.sin(Math.PI * (d - 0.04) / 0.3);
+  gMusic.gain.setTargetAtTime(music, now, k);
+  gNoise.gain.setTargetAtTime(noise, now, k);
+  gWhistle.gain.setTargetAtTime(wh, now, k);
+  osc.frequency.setTargetAtTime(90 + 4600 * d, now, 0.03);
+}
+
+function setPower(on) {
+  powered = on;
+  $("set").classList.toggle("on", on);
+  $("power").setAttribute("aria-pressed", String(on));
+  $("power").textContent = on ? t("off") : t("on");
+  if (on) {
+    initAudio();
+    if (ctx && ctx.state === "suspended") ctx.resume();
+    if (locked >= 0) play(locked);
+  } else { audio.pause(); }
+  setPos(pos);
+}
+
+/* ---------- travelling the dial ---------- */
+let sweepRaf = 0;
+function sweepTo(i, after) {
+  cancelAnimationFrame(sweepRaf);
+  const from = pos, to = XS[i], dist = Math.abs(to - from);
+  if (reduced || dist < 2) { sweeping = false; locked = -2; setPos(to); after && after(); return; }
+  const dur = Math.min(2600, 500 + dist * 1.1), t0 = performance.now();
+  sweeping = true;
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const step = now => {
+    const x = Math.min(1, (now - t0) / dur);
+    setPos(from + (to - from) * ease(x));
+    if (x < 1) sweepRaf = requestAnimationFrame(step);
+    else { sweeping = false; locked = -2; setPos(to); after && after(); }
+  };
+  sweepRaf = requestAnimationFrame(step);
+}
+function goStation(i, prog) {
+  if (prog !== undefined) progIdx[ST[i].id] = prog;
+  if (!powered) setPower(true);
+  if (i === nearest && Math.abs(pos - XS[i]) < 2) { renderCard(); play(i); return; }
+  sweepTo(i);
+}
+function hop(dir) {
+  let i = dir > 0 ? XS.findIndex(x => x > pos + 1) : XS.map((x, k) => x < pos - 1 ? k : -1).filter(k => k >= 0).pop();
+  if (i === undefined || i < 0) i = dir > 0 ? XS.length - 1 : 0;
+  sweepTo(i);
+}
+
+/* ---------- card, listings, off-air ---------- */
+function renderCard() {
+  const s = ST[nearest], card = $("card");
+  if (!s) return;
+  const live = powered && locked === nearest && !audio.paused;
+  const lamp = `<span class="onair-lamp${live ? " live" : ""}" id="lamp">${powered ? (live ? t("onair") : t("tuned")) : t("offLamp")}</span>`;
+  let h = `<div class="c-head"><div class="c-city">${esc(s.city)}<small>${fmtLon(s.lon)}</small></div>${lamp}</div>`;
+  if (!s.programs.length) {
+    h += `<h3 class="c-title">${esc(t("openTitle"))}</h3><p class="note">${esc(s.note)}</p>
+      <p class="incipit" style="margin-top:14px">${esc(t("wanted"))}</p><ul class="wanted">${t("wantedList").map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    card.innerHTML = h; return;
+  }
+  const pi = progIdx[s.id] || 0, p = s.programs[pi];
+  if (s.programs.length > 1) {
+    h += `<div class="tabs" role="group" aria-label="Recordings at this station">` + s.programs.map((q, k) =>
+      `<button type="button" data-prog="${k}" aria-pressed="${k === pi}">${esc(q.title)}</button>`).join("") + `</div>`;
+  }
+  if (p.script) h += `<div class="script" lang="he" dir="rtl">${esc(p.script)}</div>`;
+  h += `<h3 class="c-title">${esc(p.title)}</h3>`;
+  if (p.incipit) h += `<p class="incipit">${esc(p.incipit)}</p>`;
+  h += `<dl class="meta"><dt>${t("performer")}</dt><dd>${esc(p.performer)}</dd><dt>${t("recorded")}</dt><dd>${esc(p.recorded)}</dd>
+        <dt>${t("language")}</dt><dd>${esc(p.lang)}</dd><dt>${t("occasion")}</dt><dd>${esc(occName[p.occasion] || "")}</dd></dl>`;
+  h += `<p class="note">${esc(p.note)}</p>`;
+  if (t("contentNote")) h += `<p class="draft" style="margin-top:10px">${esc(t("contentNote"))}</p>`;
+  if (p.pair) h += `<button type="button" class="pair" data-pair="${esc(p.pair.station)}|${esc(p.pair.program)}">⇄ ${esc(p.pair.label)}</button>`;
+  if (p.food) h += `<a class="pair" href="${siteUrl("food")}#${esc(p.food.id)}" target="_top">${esc(p.food.label)} →</a>`;
+  h += `<div class="src"><span>${esc(p.license)}</span><span>${esc(p.credit)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener">${t("source")} ↗</a>${p.dur ? `<span>${fmt(p.dur)}</span>` : ""}</div>`;
+  card.innerHTML = h;
+}
+
+function renderGuide() {
+  const g = $("guide"); let h = "";
+  for (const o of DATA.occasions) {
+    const rows = [];
+    ST.forEach((s, i) => s.programs.forEach((p, k) => { if (p.occasion === o.id) rows.push({ s, i, p, k }); }));
+    if (!rows.length) continue;
+    h += `<section class="occ"><div class="occ-h"><b>${esc(o.name)}</b><span>${esc(o.months)}</span></div><p>${esc(o.blurb)}</p>` +
+      rows.map(r => `<button type="button" class="row" data-go="${r.i}|${r.k}" data-pid="${r.p.id}"><span class="rc">${esc(r.s.city)}</span><span class="rt">${esc(r.p.title)}</span><span class="rd">${r.p.dur ? fmt(r.p.dur) : ""}</span></button>`).join("") +
+      `</section>`;
+  }
+  g.innerHTML = h;
+}
+function renderGuideState() {
+  const id = audio.dataset.id;
+  document.querySelectorAll(".row").forEach(r => r.classList.toggle("cur", powered && r.dataset.pid === id));
+}
+function renderOff() {
+  let h = DATA.offair.map(gp => `<div class="off-col"><h3>${esc(gp.group)}</h3><ul>` + gp.items.map(it =>
+    `<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.q)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a><small>${esc(it.note)} · ${t("youtube")}</small></li>`).join("") + `</ul></div>`).join("");
+  h += `<div class="off-col"><h3>${t("archives")}</h3><ul>` + DATA.archives.map(a =>
+    `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)} ↗</a><small>${esc(a.note)}</small></li>`).join("") + `</ul></div>`;
+  $("offgrid").innerHTML = h;
+}
+
+function updateNow() {
+  const p = locked >= 0 ? currentProgram(locked) : null;
+  $("rnow").textContent = !powered ? t("switchHint") : (p ? p.title + " · " + p.performer : (locked >= 0 ? t("openTitle") : ""));
+  const lamp = $("lamp");
+  if (lamp) {
+    const live = powered && locked === nearest && !audio.paused && !!p;
+    lamp.className = "onair-lamp" + (live ? " live" : "");
+    lamp.textContent = powered ? (live ? t("onair") : t("tuned")) : t("offLamp");
+  }
+}
+
+function applyLang() {
+  document.documentElement.lang = lang === "lad" ? "lad" : lang;
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  const map = { "t-eyebrow": "eyebrow", "t-lede": "lede", "t-hint": "hint", "t-west": "west", "t-east": "east", "t-vol": "vol",
+    "t-listings": "listings", "t-listings-lede": "listingsLede", "t-off": "offT", "t-off-lede": "offLede", "t-rights": "rights" };
+  for (const id in map) $(id).textContent = t(map[id]);
+  $("power").textContent = powered ? t("off") : t("on");
+  renderCard(); renderOff(); setPos(pos);
+}
+
+/* ---------- input ---------- */
+function bindDial() {
+  const dial = $("dial"); let drag = null;
+  dial.addEventListener("pointerdown", e => {
+    dial.classList.add("touched"); cancelAnimationFrame(sweepRaf); sweeping = false;
+    drag = { x: e.clientX, p: pos, moved: false, id: e.pointerId };
+    dial.setPointerCapture(e.pointerId);
+  });
+  dial.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) drag.moved = true;
+    setPos(drag.p - dx);
+  });
+  const end = e => {
+    if (!drag) return;
+    const moved = drag.moved; drag = null;
+    if (!moved) {   // a tap moves the needle to where you tapped
+      const r = dial.getBoundingClientRect();
+      const target = pos + (e.clientX - r.left - r.width / 2);
+      sweepTo(nearestOf(target));
+      return;
+    }
+    const i = nearestOf(pos);
+    if (Math.abs(pos - XS[i]) / STEP < 0.35) sweepTo(i);
+  };
+  dial.addEventListener("pointerup", end);
+  dial.addEventListener("pointercancel", () => { drag = null; });
+  dial.addEventListener("wheel", e => {
+    const dv = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) return;   // let vertical scroll pass unless shift
+    e.preventDefault(); dial.classList.add("touched"); cancelAnimationFrame(sweepRaf); sweeping = false; setPos(pos + dv);
+  }, { passive: false });
+  dial.addEventListener("keydown", e => {
+    const k = e.key;
+    if (k === "ArrowRight" || k === "ArrowUp") { e.preventDefault(); e.shiftKey ? setPos(pos + 8) : hop(1); }
+    else if (k === "ArrowLeft" || k === "ArrowDown") { e.preventDefault(); e.shiftKey ? setPos(pos - 8) : hop(-1); }
+    else if (k === "Home") { e.preventDefault(); sweepTo(0); }
+    else if (k === "End") { e.preventDefault(); sweepTo(ST.length - 1); }
+    else if (k === " " || k === "Enter") { e.preventDefault(); setPower(!powered); }
+  });
+}
+
+function bind() {
+  bindDial();
+  $("west").onclick = () => hop(-1);
+  $("east").onclick = () => hop(1);
+  $("power").onclick = () => setPower(!powered);
+  $("vol").oninput = e => { if (master) master.gain.value = +e.target.value; else setPos(pos); };
+  document.querySelectorAll(".langs button").forEach(b => b.onclick = () => {
+    lang = b.dataset.lang; try { localStorage.setItem("ondas-lang", lang); } catch (e) {} applyLang();
+  });
+  $("card").addEventListener("click", e => {
+    const tab = e.target.closest("[data-prog]");
+    if (tab) { progIdx[ST[nearest].id] = +tab.dataset.prog; renderCard(); if (powered && locked === nearest) play(nearest); return; }
+    const pr = e.target.closest("[data-pair]");
+    if (pr) {
+      const [sid, pid] = pr.dataset.pair.split("|"); const i = ST.findIndex(s => s.id === sid);
+      if (i >= 0) goStation(i, ST[i].programs.findIndex(p => p.id === pid));
+    }
+  });
+  $("guide").addEventListener("click", e => {
+    const r = e.target.closest("[data-go]"); if (!r) return;
+    const [i, k] = r.dataset.go.split("|").map(Number); goStation(i, k);
+  });
+  $("bar").addEventListener("click", e => {
+    if (!isFinite(audio.duration)) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    audio.currentTime = audio.duration * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  });
+  audio.addEventListener("timeupdate", () => {
+    $("tcur").textContent = fmt(audio.currentTime); $("tdur").textContent = fmt(audio.duration);
+    $("barfill").style.width = (isFinite(audio.duration) && audio.duration ? audio.currentTime / audio.duration * 100 : 0) + "%";
+  });
+  audio.addEventListener("play", () => { updateNow(); renderGuideState(); });
+  audio.addEventListener("pause", updateNow);
+  audio.addEventListener("ended", () => {
+    const s = ST[locked]; if (!s) return;
+    const k = (progIdx[s.id] || 0) + 1;
+    if (k < s.programs.length) { progIdx[s.id] = k; renderCard(); play(locked); }
+    else {   // the journey continues east, wrapping back to the first station with recordings
+      progIdx[s.id] = 0;
+      let nx = locked + 1; if (nx >= ST.length) nx = ST.findIndex(x => x.programs.length);
+      sweepTo(nx);
+    }
+  });
+  window.addEventListener("resize", () => setPos(pos));
+  window.addEventListener("hashchange", () => { const i = ST.findIndex(s => "#" + s.id === location.hash); if (i >= 0 && i !== locked) sweepTo(i); });
+}
+
+/* ---------- start ---------- */
+fetch("stations.json").then(r => r.json()).then(d => {
+  DATA = d; ST = d.stations;
+  d.occasions.forEach(o => occName[o.id] = o.name);
+  buildScale(); renderGuide(); renderOff(); bind();
+  const fromHash = ST.findIndex(s => "#" + s.id === location.hash);
+  const start = fromHash >= 0 ? fromHash : ST.findIndex(s => s.id === "salonica");
+  nearest = start; locked = -1;
+  applyLang();
+  setPos(XS[start]);
+}).catch(() => { $("card").textContent = "The station list could not be loaded. Reload the page to try again."; });
+})();
+</script>
+</html>
