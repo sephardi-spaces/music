@@ -52,6 +52,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bar i { display: block; height: 100%; width: 0; background: var(--glow); }
 .open { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); text-decoration: none; white-space: nowrap; }
 .open:hover { text-decoration: underline; }
+:root[data-theme="light"] {
+  --cab: #ffffff; --cab-2: #eff1f5; --line: #e1e5ec; --ink: #3a3c51; --muted: #6a7780;
+  --glow: #3a3c51; --glow-hi: #4f5270; --glass-ink: #3a3c51; --glass-off: #eef1f5; --needle: #3a3c51;
+  color-scheme: light;
+}
+:root[data-theme="light"], :root[data-theme="light"] body { background: transparent; }
+[data-theme="light"] .dial { box-shadow: inset 0 0 0 1px #dfe4ea, inset 0 1px 6px rgba(58,60,81,.08); }
+[data-theme="light"] .on .dial { background: linear-gradient(180deg, #e8f6fc, #cdebf8); }
+[data-theme="light"] .glass { background: linear-gradient(90deg, rgba(255,255,255,.85), transparent 16%, transparent 84%, rgba(255,255,255,.85)); }
+[data-theme="light"] .needle { box-shadow: none; }
+[data-theme="light"] .play { color: #ffffff; box-shadow: 0 0 0 4px rgba(110,193,228,.25); }
+[data-theme="light"] .city, [data-theme="light"] .open { color: #1f6e8f; }
+[data-theme="light"] .bar i { background: #6ec1e4; }
 @media (max-width: 420px) { .title { font-size: 1.2rem; } .play { width: 46px; height: 46px; } .hop { width: 32px; height: 32px; } }
 @media (prefers-reduced-motion: reduce) { .scale, .dial { transition: none; } }
 </style>
@@ -76,7 +89,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   </div>
   <div class="foot">
     <div class="bar" aria-hidden="true"><i id="fill"></i></div>
-    <a class="open" id="open" href="https://sepharad.miami.edu/music/" target="_top">Open the radio →</a>
+    <a class="open" id="open" href="https://sepharad.miami.edu/music/" target="_blank" rel="noopener">Open the radio →</a>
   </div>
 </div>
 <audio id="audio" preload="none"></audio>
@@ -88,6 +101,7 @@ const $ = id => document.getElementById(id);
 const STEP = 120;
 const q = new URLSearchParams(location.search);
 const lang = ["en", "es", "lad"].includes(q.get("lang")) ? q.get("lang") : "en";
+if (q.get("theme") === "light") document.documentElement.dataset.theme = "light";
 const MUSIC = { en: "https://sepharad.miami.edu/music/", es: "https://sepharad.miami.edu/es/musica/", lad: "https://sepharad.miami.edu/lad/muzika/" }[lang];
 const UI = {
   en: { open: "Open the radio →", play: "Play", pause: "Pause", prev: "Previous station", next: "Next station" },
@@ -100,8 +114,8 @@ const audio = $("audio");
 let ST = [], cur = 0, prog = 0, ctx = null;
 
 /* when shown in a Sephardi Spaces page, report the height so the frame fits */
-const tell = () => { if (parent !== window) try { parent.postMessage({ ss: "mini", h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
-if (window.ResizeObserver) new ResizeObserver(tell).observe(document.body);
+const tell = () => { if (parent !== window) try { parent.postMessage({ ss: "mini", h: Math.ceil($("radio").getBoundingClientRect().height) + 2 }, "*"); } catch (e) {} };
+if (window.ResizeObserver) new ResizeObserver(tell).observe($("radio"));
 
 function crackle() {   // a short burst of static while the dial moves
   try {
