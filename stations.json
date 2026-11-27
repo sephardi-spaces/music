@@ -55,7 +55,26 @@
       "region_es": "Florida",
       "note_es": "Aquí sonarán las canciones que las familias sefardíes de Miami todavía cantan en casa, en ladino, haketía o hebreo, cuando se graben con el permiso de las familias.",
       "region_lad": "Florida",
-      "note_lad": "Aki se van a oyir las kantikas ke las famiyas sefaradis de Miami ainda kantan en kaza, en ladino, haketía o ebreo, kuando las enregistremos kon la permision de las famiyas."
+      "note_lad": "Aki se van a oyir las kantikas ke las famiyas sefaradis de Miami ainda kantan en kaza, en ladino, haketía o ebreo, kuando las enregistremos kon la permision de las famiyas.",
+      "voice": {
+        "note": "Miami already has its Sephardi voice: Susana Behar, born in Havana, raised in Caracas and living in Miami since 1983, sings Ladino songs and founded The Sephardic Music Ensemble in 2007. Her recordings are not free to share, so they cannot play on this dial, but you can watch her 2025 concert at the Library of Congress.",
+        "note_es": "Miami ya tiene su voz sefardí: Susana Behar, nacida en La Habana, criada en Caracas y residente en Miami desde 1983, canta en ladino y fundó The Sephardic Music Ensemble en 2007. Sus grabaciones no son de libre uso, así que no pueden sonar en este dial, pero puedes ver su concierto de 2025 en la Biblioteca del Congreso.",
+        "note_lad": "Miami ya tiene su boz sefaradi: Susana Behar, nasida en La Avana, kresida en Karakas i bivienda en Miami dezde 1983, kanta en ladino i fondo The Sephardic Music Ensemble en 2007. Sus enregistramientos no son libres, ansina ke no se pueden oyir en este kuadrante, ma puedes ver su konsierto de 2025 en la Biblioteka del Kongreso.",
+        "links": [
+          {
+            "label": "Her 2025 concert at the Library of Congress",
+            "label_es": "Su concierto de 2025 en la Biblioteca del Congreso",
+            "label_lad": "Su konsierto de 2025 en la Biblioteka del Kongreso",
+            "url": "https://blogs.loc.gov/folklife/2025/06/sephardic-songs-with-the-susana-behar-ensemble-homegrown-plus/"
+          },
+          {
+            "label": "Her profile in the Sephardi Spaces archive",
+            "label_es": "Su perfil en el archivo de Sephardi Spaces",
+            "label_lad": "Su perfil en el arshivo de Sephardi Spaces",
+            "url": "https://sepharad.miami.edu/character/9/"
+          }
+        ]
+      }
     },
     {
       "id": "andalusia",
@@ -635,6 +654,13 @@
     {
       "group": "Voices of today",
       "items": [
+        {
+          "name": "Susana Behar",
+          "note": "Havana-born Ladino singer, in Miami since 1983",
+          "note_es": "Cantante de ladino nacida en La Habana, en Miami desde 1983",
+          "note_lad": "Kantadora de ladino nasida en La Avana, en Miami dezde 1983",
+          "q": "Susana Behar Sephardic"
+        },
         {
           "name": "Flory Jagoda",
           "note": "Sarajevo-born keeper of Bosnian Sephardi song",

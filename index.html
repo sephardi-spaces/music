@@ -160,6 +160,8 @@ h1 .lit { color: var(--accent); }
 a.pair { text-decoration: none; margin-left: 8px; }
 .src { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: .7rem; color: var(--muted); display: flex; gap: 6px 14px; flex-wrap: wrap; }
 .wanted { margin: 14px 0 0; padding-left: 1.1em; }
+.voice { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.voice-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 0 0; font-family: var(--f-mono); font-size: .74rem; }
 .wanted li { margin: 2px 0; }
 
 .guide h2, .off h2 { font-family: var(--f-display); font-weight: 800; font-size: 1.7rem; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 4px; }
@@ -529,6 +531,7 @@ function renderCard() {
   if (!s.programs.length) {
     h += `<h3 class="c-title">${esc(t("openTitle"))}</h3><p class="note">${esc(L(s, "note"))}</p>
       <p class="incipit" style="margin-top:14px">${esc(t("wanted"))}</p><ul class="wanted">${t("wantedList").map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    if (s.voice) h += `<div class="voice"><p class="note">${esc(L(s.voice, "note"))}</p><p class="voice-links">${s.voice.links.map(k => `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(L(k, "label"))} ↗</a>`).join("")}</p></div>`;
     card.innerHTML = h; return;
   }
   const pi = progIdx[s.id] || 0, p = s.programs[pi];
