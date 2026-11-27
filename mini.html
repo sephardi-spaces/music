@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondas de Sefarad · mini radio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* The small radio shown inside the homepage's Culture banner: a sliding dial, a play button and the station's song. */
+:root {
+  --cab: #141b23; --cab-2: #1c2631; --line: #2d3b48; --ink: #e6ecf1; --muted: #8d9cab;
+  --glow: #f2c062; --glow-hi: #ffe1a1; --glass-ink: #2c1c07; --glass-off: #2b2a26; --needle: #e2472b;
+  --f-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --f-body: "Source Serif 4", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--cab); color: var(--ink); font-family: var(--f-body); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+.radio { padding: 14px; display: grid; gap: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--cab); }
+.dial { position: relative; height: 74px; border-radius: 8px; overflow: hidden; background: var(--glass-off);
+  box-shadow: inset 0 0 0 1px #000, inset 0 2px 12px rgba(0,0,0,.7); transition: background .5s; cursor: pointer; }
+.on .dial { background: radial-gradient(120% 160% at 50% 55%, var(--glow-hi) 0%, var(--glow) 55%, #c98d2c 100%); }
+.scale { position: absolute; inset: 0 auto 0 0; transition: transform .7s cubic-bezier(.45,0,.2,1); }
+.ticks { position: absolute; top: 14px; height: 10px; opacity: .5; color: var(--muted);
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 20px); }
+.on .ticks { color: var(--glass-ink); }
+.st { position: absolute; top: 0; bottom: 0; width: 0; }
+.st > * { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; }
+.st i { top: 10px; width: 2px; height: 18px; background: var(--muted); }
+.st b { top: 34px; font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; opacity: .5; }
+.on .st i { background: var(--glass-ink); } .on .st b { color: var(--glass-ink); opacity: .6; }
+.st.here b { opacity: 1 !important; }
+.needle { position: absolute; top: 5px; bottom: 5px; left: 50%; width: 3px; margin-left: -1.5px; background: var(--needle); border-radius: 2px; box-shadow: 0 0 6px rgba(226,71,43,.6); }
+.glass { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), transparent 40%, rgba(0,0,0,.18)), linear-gradient(90deg, rgba(0,0,0,.55), transparent 16%, transparent 84%, rgba(0,0,0,.55)); }
+.row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.play { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--glow); color: var(--glass-ink); font-size: 1.25rem; display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(242,192,98,.15); }
+.play:hover { background: var(--glow-hi); }
+.now { min-width: 0; }
+.city { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--glow); }
+.title { font-family: var(--f-display); font-weight: 800; font-size: 1.45rem; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who { font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hops { display: flex; gap: 6px; }
+.hop { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--cab-2); font-size: .8rem; }
+.hop:hover { border-color: var(--muted); }
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--glow); }
+.open { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); text-decoration: none; white-space: nowrap; }
+.open:hover { text-decoration: underline; }
+@media (max-width: 420px) { .title { font-size: 1.2rem; } .play { width: 46px; height: 46px; } .hop { width: 32px; height: 32px; } }
+@media (prefers-reduced-motion: reduce) { .scale, .dial { transition: none; } }
+</style>
+
+<div class="radio" id="radio">
+  <div class="dial" id="dial" role="group" aria-label="Stations">
+    <div class="scale" id="scale"></div>
+    <div class="needle"></div>
+    <div class="glass"></div>
+  </div>
+  <div class="row">
+    <button type="button" class="play" id="play" aria-label="Play">▶</button>
+    <div class="now" aria-live="polite">
+      <div class="city" id="city"></div>
+      <div class="title" id="title"></div>
+      <div class="who" id="who"></div>
+    </div>
+    <div class="hops">
+      <button type="button" class="hop" id="prev" aria-label="Previous station">◂</button>
+      <button type="button" class="hop" id="next" aria-label="Next station">▸</button>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <a class="open" id="open" href="https://sepharad.miami.edu/music/" target="_top">Open the radio →</a>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const STEP = 120;
+const q = new URLSearchParams(location.search);
+const lang = ["en", "es", "lad"].includes(q.get("lang")) ? q.get("lang") : "en";
+const MUSIC = { en: "https://sepharad.miami.edu/music/", es: "https://sepharad.miami.edu/es/musica/", lad: "https://sepharad.miami.edu/lad/muzika/" }[lang];
+const UI = {
+  en: { open: "Open the radio →", play: "Play", pause: "Pause", prev: "Previous station", next: "Next station" },
+  es: { open: "Abrir la radio →", play: "Reproducir", pause: "Pausa", prev: "Emisora anterior", next: "Emisora siguiente" },
+  lad: { open: "Avrir la radio →", play: "Tanyer", pause: "Pauza", prev: "Estasion de antes", next: "Estasion de despues" }
+}[lang];
+const L = (o, k) => (o ? (o[k + "_" + lang] ?? o[k] ?? "") : "");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const audio = $("audio");
+let ST = [], cur = 0, prog = 0, ctx = null;
+
+/* when shown in a Sephardi Spaces page, report the height so the frame fits */
+const tell = () => { if (parent !== window) try { parent.postMessage({ ss: "mini", h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+if (window.ResizeObserver) new ResizeObserver(tell).observe(document.body);
+
+function crackle() {   // a short burst of static while the dial moves
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const n = ctx.sampleRate * 0.45, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * 0.12 * (1 - i / n);
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter();
+    f.type = "bandpass"; f.frequency.value = 1500; s.buffer = b; s.connect(f).connect(ctx.destination); s.start();
+  } catch (e) {}
+}
+function build() {
+  const sc = $("scale");
+  sc.innerHTML = `<div class="ticks" style="left:${-3 * STEP}px;width:${(ST.length + 6) * STEP}px"></div>` +
+    ST.map((s, i) => `<div class="st" data-i="${i}" style="left:${i * STEP}px"><i></i><b>${esc(L(s, "city"))}</b></div>`).join("");
+}
+function show(animate) {
+  const s = ST[cur], p = s.programs[prog];
+  const sc = $("scale");
+  if (!animate) { sc.style.transition = "none"; requestAnimationFrame(() => sc.style.transition = ""); }
+  sc.style.transform = `translateX(${$("dial").clientWidth / 2 - cur * STEP}px)`;
+  document.querySelectorAll(".st").forEach(el => el.classList.toggle("here", +el.dataset.i === cur));
+  $("city").textContent = L(s, "city");
+  $("title").textContent = L(p, "title");
+  $("who").textContent = L(p, "performer");
+  $("open").href = MUSIC + "#" + s.id;
+}
+function load(play) {
+  const p = ST[cur].programs[prog];
+  if (audio.dataset.id !== p.id) { audio.src = "audio/" + p.audio.split("/").pop(); audio.dataset.id = p.id; }
+  if (play) audio.play().catch(() => {});
+}
+function go(i, keepPlaying) {
+  const playing = keepPlaying ?? !audio.paused;
+  cur = (i + ST.length) % ST.length; prog = 0;
+  if (playing) crackle();
+  show(true); load(playing);
+}
+function setPlaying() {
+  const on = !audio.paused;
+  $("radio").classList.toggle("on", on);
+  $("play").textContent = on ? "❚❚" : "▶";
+  $("play").setAttribute("aria-label", on ? UI.pause : UI.play);
+}
+
+fetch("stations.json").then(r => r.json()).then(d => {
+  ST = d.stations.filter(s => s.programs.length);
+  // a different station greets visitors each day
+  const day = Math.floor(Date.now() / 86400000);
+  cur = day % ST.length;
+  $("open").textContent = UI.open;
+  $("prev").setAttribute("aria-label", UI.prev); $("next").setAttribute("aria-label", UI.next);
+  $("play").setAttribute("aria-label", UI.play);
+  build(); show(false); load(false); tell();
+  $("play").onclick = () => { if (audio.paused) { load(true); } else audio.pause(); };
+  $("prev").onclick = () => go(cur - 1);
+  $("next").onclick = () => go(cur + 1);
+  $("dial").onclick = e => { const st = e.target.closest(".st"); if (st) go(+st.dataset.i); else {
+    const r = $("dial").getBoundingClientRect(); go(e.clientX < r.left + r.width / 2 ? cur - 1 : cur + 1); } };
+  audio.onplay = audio.onpause = setPlaying;
+  audio.ontimeupdate = () => { $("fill").style.width = (audio.duration ? audio.currentTime / audio.duration * 100 : 0) + "%"; };
+  audio.onended = () => {
+    if (prog + 1 < ST[cur].programs.length) { prog++; show(true); load(true); }
+    else go(cur + 1, true);
+  };
+  window.addEventListener("resize", () => show(false));
+});
+})();
+</script>
+</html>
