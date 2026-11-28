@@ -94,6 +94,8 @@ h1 .lit { color: var(--accent); }
 .st .nm { top: 62px; font-family: var(--f-display); font-weight: 800; font-size: 1.32rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cab-ink); opacity: .55; transition: opacity .2s, color .2s; }
 .st .rg { top: 92px; font-family: var(--f-mono); font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cab-muted); }
 .st.open .nm { font-style: italic; }
+.st .dots { top: 108px; font-size: .5rem; letter-spacing: .35em; color: var(--glow); }
+.set.on .st .dots { color: var(--needle); }
 .sea { position: absolute; top: 66px; transform: translateX(-50%); font-family: var(--f-body); font-style: italic; font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cab-muted); opacity: .7; white-space: nowrap; }
 .set.on .sea { color: rgba(44, 28, 7, .55); }
 .set.on .st .lon, .set.on .st .rg { color: rgba(44, 28, 7, .7); }
@@ -160,6 +162,12 @@ h1 .lit { color: var(--accent); }
 a.pair { text-decoration: none; margin-left: 8px; }
 .src { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: .7rem; color: var(--muted); display: flex; gap: 6px 14px; flex-wrap: wrap; }
 .wanted { margin: 14px 0 0; padding-left: 1.1em; }
+.vid { margin: 16px 0 6px; border-radius: 8px; overflow: hidden; background: #000; max-width: 100%; }
+.vid iframe { width: 100%; height: 100%; border: 0; display: block; }
+.tabs-h { margin: 14px 0 0; font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tabs-h + .tabs { margin-top: 6px; }
+.occ.loved { border-top-color: var(--accent); }
+.occ.loved .occ-h b { color: var(--accent); }
 .voice { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .voice-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 0 0; font-family: var(--f-mono); font-size: .74rem; }
 .wanted li { margin: 2px 0; }
@@ -287,7 +295,7 @@ const T = {
     offT: "Not on the dial yet", offLede: "Only recordings that are in the public domain or under an open licence play on this dial. These singers and archives are still copyrighted or held elsewhere, so they open in a new tab.",
     rights: "Every recording here names its performer, the person who recorded it, its licence and its source file on Wikimedia Commons. The files were converted to MP3 and brought to an even loudness. Nothing else was changed.",
     draft: "Prototype for Sephardi Spaces. Not yet published on sepharad.miami.edu.",
-    performer: "Performer", recorded: "Recorded", language: "Language", occasion: "Occasion",
+    songs: "songs", here: "Songs at this station", video: "video", performer: "Performer", recorded: "Recorded", language: "Language", occasion: "Occasion",
     onair: "On air", tuned: "Tuned", between: "Between stations", offLamp: "Stopped", source: "Source file",
     youtube: "Search on YouTube", archives: "Archives to explore", openTitle: "This frequency is open",
     wanted: "Songs we hope to record here:", wantedList: ["Lullabies (kantikas de kuna)", "Wedding songs", "Romances in Haketía and Ladino", "Holiday songs at the family table"],
@@ -298,7 +306,7 @@ const T = {
     offT: "Todavía fuera del dial", offLede: "En este dial solo suenan grabaciones de dominio público o con licencia abierta. Estos cantantes y archivos tienen derechos reservados o están en otros sitios, así que se abren en una pestaña nueva.",
     rights: "Cada grabación indica su intérprete, quién la grabó, su licencia y su archivo de origen en Wikimedia Commons. Los archivos se convirtieron a MP3 y se igualó su volumen. No se cambió nada más.",
     draft: "Prototipo para Sephardi Spaces. Aún no publicado en sepharad.miami.edu.",
-    performer: "Intérprete", recorded: "Grabación", language: "Lengua", occasion: "Ocasión",
+    songs: "canciones", here: "Canciones en esta emisora", video: "vídeo", performer: "Intérprete", recorded: "Grabación", language: "Lengua", occasion: "Ocasión",
     onair: "En el aire", tuned: "Sintonizado", between: "Entre emisoras", offLamp: "Detenida", source: "Archivo de origen",
     youtube: "Buscar en YouTube", archives: "Archivos para explorar", openTitle: "Esta frecuencia está libre",
     wanted: "Canciones que esperamos grabar aquí:", wantedList: ["Canciones de cuna (kantikas de kuna)", "Canciones de boda", "Romances en haketía y ladino", "Canciones de fiesta en la mesa familiar"],
@@ -309,7 +317,7 @@ const T = {
     offT: "Ainda no en el kuadrante", offLede: "En este kuadrante solo se oyen enregistramientos ke son del domeno publiko o kon lisensia avierta. Estos kantadores i arshivos tienen derechos o estan en otros lugares, ansina ke se avren en una pestanya nueva.",
     rights: "Kada enregistramiento dize su kantador, ken lo enregistro, su lisensia i su dosya orijinala en Wikimedia Commons. Las dosyas fueron trokadas a MP3 kon el mizmo volumen. No se troko otra koza.",
     draft: "Prototipo para Sephardi Spaces. Ainda no publikado en sepharad.miami.edu. Teksto en ladino por revizar.",
-    performer: "Kantador", recorded: "Enregistrado", language: "Lingua", occasion: "Okazion",
+    songs: "kantikas", here: "Kantikas en esta estasion", video: "video", performer: "Kantador", recorded: "Enregistrado", language: "Lingua", occasion: "Okazion",
     onair: "En el aire", tuned: "Sintonizado", between: "Entre estasiones", offLamp: "Parada", source: "Dosya orijinala",
     youtube: "Bushkar en YouTube", archives: "Arshivos para eksplorar", openTitle: "Esta frekuensia esta libre",
     wanted: "Kantikas ke keremos enregistrar aki:", wantedList: ["Kantikas de kuna", "Kantikas de boda", "Romansas en haketía i ladino", "Kantikas de fiesta en la meza de famiya"],
@@ -354,7 +362,7 @@ function buildScale() {
   ST.forEach((s, i) => {
     h += `<div class="st${s.open ? " open" : ""}" id="st-${s.id}" style="left:${XS[i]}px">
       <span class="lon">${fmtLon(s.lon)}</span><span class="tk"></span>
-      <span class="nm">${esc(L(s, "city"))}</span><span class="rg">${esc(L(s, "region"))}</span></div>`;
+      <span class="nm">${esc(L(s, "city"))}</span><span class="rg">${esc(L(s, "region"))}</span>${s.programs.length > 1 ? `<span class="dots" aria-hidden="true">${"●".repeat(s.programs.length)}</span>` : ""}</div>`;
   });
   sc.innerHTML = h;
   $("dial").setAttribute("aria-valuemax", String(n - 1));
@@ -405,10 +413,12 @@ function onUnlock() {
 }
 
 function currentProgram(i) { const s = ST[i]; return s.programs[progIdx[s.id] || 0] || null; }
+const hasAudio = p => !!(p && p.audio);
+const audioIdx = s => s.programs.findIndex(hasAudio);
 
 function play(i) {
   const p = currentProgram(i);
-  if (!p) { audio.pause(); updateNow(); renderGuideState(); return; }
+  if (!hasAudio(p)) { audio.pause(); updateNow(); renderGuideState(); return; }   // video songs play in the card
   if (audio.dataset.id !== p.id) { audio.src = p.audio; audio.dataset.id = p.id; }
   if (ctx && ctx.state === "suspended") ctx.resume();
   audio.play().catch(() => {});
@@ -471,14 +481,18 @@ function updateButtons() {
 /* Starts a recording right away, inside the click, so every browser allows the sound. */
 function startNow(i) {
   const p = currentProgram(i);
-  if (!p) return;
+  if (!hasAudio(p)) { audio.pause(); return; }
   if (audio.dataset.id !== p.id) { audio.src = p.audio; audio.dataset.id = p.id; }
   audio.play().catch(() => {});
 }
 function pressPlay() {
   if (powered) { setPower(false); return; }        // the same button pauses
   let i = nearest;
-  if (!ST[i].programs.length) i = ST.findIndex((s, k) => k > i && s.programs.length);   // Miami has no recordings yet
+  if (!hasAudio(currentProgram(i))) {   // a video is showing here: play this station's first recording, or the next station's
+    const k = audioIdx(ST[i]);
+    if (k >= 0) progIdx[ST[i].id] = k;
+    else { i = ST.findIndex((s, n) => n > i && audioIdx(s) >= 0); progIdx[ST[i].id] = audioIdx(ST[i]); }
+  }
   setPower(true);
   if (Math.abs(pos - XS[i]) > 1) { cancelAnimationFrame(sweepRaf); sweeping = false; locked = -2; setPos(XS[i]); }
   startNow(i); renderCard(); renderGuideState();
@@ -527,7 +541,8 @@ function renderCard() {
   if (!s) return;
   const live = powered && locked === nearest && !audio.paused;
   const lamp = `<span class="onair-lamp${live ? " live" : ""}" id="lamp">${powered ? (live ? t("onair") : t("tuned")) : t("offLamp")}</span>`;
-  let h = `<div class="c-head"><div class="c-city">${esc(L(s, "city"))}<small>${fmtLon(s.lon)}</small></div>${lamp}</div>`;
+  const n = s.programs.length;
+  let h = `<div class="c-head"><div class="c-city">${esc(L(s, "city"))}<small>${fmtLon(s.lon)}${n > 1 ? ` · ${n} ${t("songs")}` : ""}</small></div>${lamp}</div>`;
   if (!s.programs.length) {
     h += `<h3 class="c-title">${esc(t("openTitle"))}</h3><p class="note">${esc(L(s, "note"))}</p>
       <p class="incipit" style="margin-top:14px">${esc(t("wanted"))}</p><ul class="wanted">${t("wantedList").map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
@@ -536,36 +551,50 @@ function renderCard() {
   }
   const pi = progIdx[s.id] || 0, p = s.programs[pi];
   if (s.programs.length > 1) {
-    h += `<div class="tabs" role="group" aria-label="Recordings at this station">` + s.programs.map((q, k) =>
-      `<button type="button" data-prog="${k}" aria-pressed="${k === pi}">${esc(q.title)}</button>`).join("") + `</div>`;
+    h += `<p class="tabs-h">${esc(t("here"))}</p><div class="tabs" role="group" aria-label="${esc(t("here"))}">` + s.programs.map((q, k) =>
+      `<button type="button" data-prog="${k}" aria-pressed="${k === pi}">${q.video ? "▶ " : ""}${esc(L(q, "title"))}</button>`).join("") + `</div>`;
   }
   if (p.script) h += `<div class="script" lang="he" dir="rtl">${esc(p.script)}</div>`;
   h += `<h3 class="c-title">${esc(L(p, "title"))}</h3>`;
   if (p.incipit) h += `<p class="incipit">${esc(p.incipit)}</p>`;
+  if (p.video) {
+    const vsrc = p.video.type === "youtube" ? `https://www.youtube-nocookie.com/embed/${p.video.id}?rel=0` : p.video.src;
+    h += `<div class="vid" style="aspect-ratio:${p.video.type === "youtube" ? "16 / 9" : "697 / 600"}"><iframe src="${esc(vsrc)}" title="${esc(L(p, "title"))} · ${esc(L(p, "performer"))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  }
   h += `<dl class="meta"><dt>${t("performer")}</dt><dd>${esc(L(p, "performer"))}</dd><dt>${t("recorded")}</dt><dd>${esc(L(p, "recorded"))}</dd>
         <dt>${t("language")}</dt><dd>${esc(L(p, "lang"))}</dd><dt>${t("occasion")}</dt><dd>${esc(occName(p.occasion))}</dd></dl>`;
   h += `<p class="note">${esc(L(p, "note"))}</p>`;
   if (t("contentNote")) h += `<p class="draft" style="margin-top:10px">${esc(t("contentNote"))}</p>`;
   if (p.pair) h += `<button type="button" class="pair" data-pair="${esc(p.pair.station)}|${esc(p.pair.program)}">⇄ ${esc(L(p.pair, "label"))}</button>`;
   if (p.food) h += `<a class="pair" href="${siteUrl("food")}#${esc(p.food.id)}" target="_top">${esc(L(p.food, "label"))} →</a>`;
-  h += `<div class="src"><span>${esc(p.license)}</span><span>${esc(p.credit)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener">${t("source")} ↗</a>${p.dur ? `<span>${fmt(p.dur)}</span>` : ""}</div>`;
+  const srcUrl = p.video ? p.video.url : p.source;
+  const srcLabel = p.video ? (p.video.type === "youtube" ? "YouTube · " + p.video.channel : p.video.channel) : t("source");
+  h += `<div class="src"><span>${esc(L(p, "license"))}</span>${p.credit ? `<span>${esc(p.credit)}</span>` : ""}<a href="${esc(srcUrl)}" target="_blank" rel="noopener">${esc(srcLabel)} ↗</a>${p.dur ? `<span>${fmt(p.dur)}</span>` : ""}</div>`;
+  if (s.voice) h += `<div class="voice"><p class="note">${esc(L(s.voice, "note"))}</p><p class="voice-links">${s.voice.links.map(k => `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(L(k, "label"))} ↗</a>`).join("")}</p></div>`;
   card.innerHTML = h;
 }
 
 function renderGuide() {
   const g = $("guide"); let h = "";
+  const row = r => `<button type="button" class="row" data-go="${r.i}|${r.k}" data-pid="${r.p.id}"><span class="rc">${esc(L(r.s, "city"))}</span><span class="rt">${esc(L(r.p, "title"))}</span><span class="rd">${r.p.dur ? fmt(r.p.dur) : (r.p.video ? "▶ " + t("video") : "")}</span></button>`;
+  const all = []; ST.forEach((s, i) => s.programs.forEach((p, k) => all.push({ s, i, p, k })));
+  const lv = DATA.loved;
+  if (lv) {
+    const rows = lv.order.map(id => all.find(r => r.p.id === id)).filter(Boolean);
+    h += `<section class="occ loved"><div class="occ-h"><b>${esc(L(lv, "name"))}</b><span>${esc(L(lv, "months"))}</span></div><p>${esc(L(lv, "blurb"))}</p>` + rows.map(row).join("") + `</section>`;
+  }
   for (const o of DATA.occasions) {
-    const rows = [];
-    ST.forEach((s, i) => s.programs.forEach((p, k) => { if (p.occasion === o.id) rows.push({ s, i, p, k }); }));
+    const rows = all.filter(r => r.p.occasion === o.id && !r.p.loved);
     if (!rows.length) continue;
     h += `<section class="occ"><div class="occ-h"><b>${esc(L(o, "name"))}</b><span>${esc(L(o, "months"))}</span></div><p>${esc(L(o, "blurb"))}</p>` +
-      rows.map(r => `<button type="button" class="row" data-go="${r.i}|${r.k}" data-pid="${r.p.id}"><span class="rc">${esc(L(r.s, "city"))}</span><span class="rt">${esc(L(r.p, "title"))}</span><span class="rd">${r.p.dur ? fmt(r.p.dur) : ""}</span></button>`).join("") +
+      rows.map(row).join("") +
       `</section>`;
   }
   g.innerHTML = h;
 }
 function renderGuideState() {
-  const id = audio.dataset.id;
+  const cp = locked >= 0 ? currentProgram(locked) : null;
+  const id = cp && cp.video ? cp.id : audio.dataset.id;
   document.querySelectorAll(".row").forEach(r => r.classList.toggle("cur", powered && r.dataset.pid === id));
 }
 function renderOff() {
@@ -675,11 +704,15 @@ function bind() {
   audio.addEventListener("pause", updateNow);
   audio.addEventListener("ended", () => {
     const s = ST[locked]; if (!s) return;
-    const k = (progIdx[s.id] || 0) + 1;
+    let k = (progIdx[s.id] || 0) + 1;
+    while (k < s.programs.length && !hasAudio(s.programs[k])) k++;
     if (k < s.programs.length) { progIdx[s.id] = k; renderCard(); play(locked); }
-    else {   // the journey continues east, wrapping back to the first station with recordings
+    else {   // the journey continues east to the next recording, wrapping round at the end
       progIdx[s.id] = 0;
-      let nx = locked + 1; if (nx >= ST.length) nx = ST.findIndex(x => x.programs.length);
+      let nx = locked + 1;
+      while (nx < ST.length && audioIdx(ST[nx]) < 0) nx++;
+      if (nx >= ST.length) nx = ST.findIndex(x => audioIdx(x) >= 0);
+      progIdx[ST[nx].id] = audioIdx(ST[nx]);
       sweepTo(nx);
     }
   });

@@ -161,7 +161,7 @@ function setPlaying() {
 }
 
 fetch("stations.json").then(r => r.json()).then(d => {
-  ST = d.stations.filter(s => s.programs.length);
+  ST = d.stations.map(s => ({ ...s, programs: s.programs.filter(p => p.audio) })).filter(s => s.programs.length);   // the homepage radio plays recordings only
   // a different station greets visitors each day
   const day = Math.floor(Date.now() / 86400000);
   cur = day % ST.length;

@@ -11,6 +11,16 @@
       "blurb_lad": "Noches de selihot en Elul, despues Rosh Ashana i Kipur."
     },
     {
+      "id": "hanukkah",
+      "name": "Hanukkah",
+      "months": "Kislev – Tevet",
+      "blurb": "Eight nights of candles, oil and song.",
+      "name_es": "Janucá",
+      "blurb_es": "Ocho noches de velas, aceite y canciones.",
+      "name_lad": "Hanuka",
+      "blurb_lad": "Ocho noches de kandelikas, azeite i kantikas."
+    },
+    {
       "id": "pesach",
       "name": "Pesach and the Omer",
       "months": "Nisan – Iyar",
@@ -49,24 +59,92 @@
       "city": "Miami",
       "region": "Florida",
       "lon": -80.19,
-      "open": true,
-      "note": "Songs that Miami's Sephardi families still sing at home, in Ladino, Haketía or Hebrew, will air here once they are recorded with the families' permission.",
-      "programs": [],
-      "region_es": "Florida",
-      "note_es": "Aquí sonarán las canciones que las familias sefardíes de Miami todavía cantan en casa, en ladino, haketía o hebreo, cuando se graben con el permiso de las familias.",
-      "region_lad": "Florida",
-      "note_lad": "Aki se van a oyir las kantikas ke las famiyas sefaradis de Miami ainda kantan en kaza, en ladino, haketía o ebreo, kuando las enregistremos kon la permision de las famiyas.",
-      "voice": {
-        "note": "Miami already has its Sephardi voice: Susana Behar, born in Havana, raised in Caracas and living in Miami since 1983, sings Ladino songs and founded The Sephardic Music Ensemble in 2007. Her recordings are not free to share, so they cannot play on this dial, but you can watch her 2025 concert at the Library of Congress.",
-        "note_es": "Miami ya tiene su voz sefardí: Susana Behar, nacida en La Habana, criada en Caracas y residente en Miami desde 1983, canta en ladino y fundó The Sephardic Music Ensemble en 2007. Sus grabaciones no son de libre uso, así que no pueden sonar en este dial, pero puedes ver su concierto de 2025 en la Biblioteca del Congreso.",
-        "note_lad": "Miami ya tiene su boz sefaradi: Susana Behar, nasida en La Avana, kresida en Karakas i bivienda en Miami dezde 1983, kanta en ladino i fondo The Sephardic Music Ensemble en 2007. Sus enregistramientos no son libres, ansina ke no se pueden oyir en este kuadrante, ma puedes ver su konsierto de 2025 en la Biblioteka del Kongreso.",
-        "links": [
-          {
-            "label": "Her 2025 concert at the Library of Congress",
-            "label_es": "Su concierto de 2025 en la Biblioteca del Congreso",
-            "label_lad": "Su konsierto de 2025 en la Biblioteka del Kongreso",
-            "url": "https://blogs.loc.gov/folklife/2025/06/sephardic-songs-with-the-susana-behar-ensemble-homegrown-plus/"
+      "programs": [
+        {
+          "id": "kazas-boda",
+          "title": "Las Kazas de la Boda",
+          "lang": "Judeo-Spanish",
+          "lang_es": "judeoespañol",
+          "lang_lad": "djudeo-espanyol",
+          "occasion": "home",
+          "loved": true,
+          "performer": "Susana Behar",
+          "recorded": "Video on her YouTube channel",
+          "note": "A wedding song from the Bulgarian Sephardi tradition: the houses of the wedding are dressed up, the bride dances, and the families gather around her.",
+          "note_es": "Una canción de boda de la tradición sefardí de Bulgaria: las casas de la boda se engalanan, la novia baila y las familias se reúnen a su alrededor.",
+          "note_lad": "Una kantika de boda de la tradision sefaradi de Bulgaria: las kazas de la boda se adornan, la novia bayla i las famiyas se ajuntan aderredor de eya.",
+          "video": {
+            "type": "youtube",
+            "id": "jtlFM8SqMNc",
+            "channel": "Susana Behar",
+            "url": "https://www.youtube.com/watch?v=jtlFM8SqMNc"
           },
+          "license": "Shared with the artist's permission",
+          "license_es": "Compartido con permiso de la artista",
+          "license_lad": "Kompartido kon la permision de la artista",
+          "recorded_es": "Vídeo en su canal de YouTube",
+          "recorded_lad": "Video en su kanal de YouTube"
+        },
+        {
+          "id": "alta-luna",
+          "title": "Alta, alta es la luna",
+          "lang": "Judeo-Spanish",
+          "lang_es": "judeoespañol",
+          "lang_lad": "djudeo-espanyol",
+          "occasion": "home",
+          "performer": "Susana Behar",
+          "recorded": "Video on her YouTube channel",
+          "note": "A tender dialogue between a mother and her daughter, one of the songs Susana Behar learned in the family before she sang it on stage.",
+          "note_es": "Un tierno diálogo entre una madre y su hija, una de las canciones que Susana Behar aprendió en familia antes de cantarla en los escenarios.",
+          "note_lad": "Un dialogo dulse entre una madre i su ija, una de las kantikas ke Susana Behar se ambezo en famiya antes de kantarla en los teatros.",
+          "video": {
+            "type": "youtube",
+            "id": "IEcYwD5tSNc",
+            "channel": "Susana Behar",
+            "url": "https://www.youtube.com/watch?v=IEcYwD5tSNc"
+          },
+          "license": "Shared with the artist's permission",
+          "license_es": "Compartido con permiso de la artista",
+          "license_lad": "Kompartido kon la permision de la artista",
+          "recorded_es": "Vídeo en su canal de YouTube",
+          "recorded_lad": "Video en su kanal de YouTube"
+        },
+        {
+          "id": "behar-loc",
+          "title": "In concert at the Library of Congress",
+          "title_es": "En concierto en la Biblioteca del Congreso",
+          "title_lad": "En konsierto en la Biblioteka del Kongreso",
+          "lang": "Judeo-Spanish, Spanish and Hebrew",
+          "lang_es": "judeoespañol, español y hebreo",
+          "lang_lad": "djudeo-espanyol, espanyol i ebreo",
+          "occasion": "home",
+          "performer": "Susana Behar Ensemble: Susana Behar (voice), Michel Gonzalez (guitar), Adolfo Herrera (percussion), Saul Vera (mandolin, bandola llana)",
+          "performer_es": "Susana Behar Ensemble: Susana Behar (voz), Michel Gonzalez (guitarra), Adolfo Herrera (percusión), Saul Vera (mandolina, bandola llanera)",
+          "performer_lad": "Susana Behar Ensemble: Susana Behar (boz), Michel Gonzalez (gitara), Adolfo Herrera (perkusion), Saul Vera (mandolina, bandola)",
+          "recorded": "Library of Congress, Washington, 21 May 2025",
+          "recorded_es": "Biblioteca del Congreso, Washington, 21 de mayo de 2025",
+          "recorded_lad": "Biblioteka del Kongreso, Washington, 21 de mayo 2025",
+          "note": "Her full Homegrown concert at the Library of Congress: Ladino songs from Bulgaria, Sarajevo and Istanbul, a Cuban habanera, a Venezuelan waltz, and the eggplant song as an encore.",
+          "note_es": "Su concierto completo de la serie Homegrown en la Biblioteca del Congreso: canciones en ladino de Bulgaria, Sarajevo y Estambul, una habanera cubana, un vals venezolano y, de bis, la canción de la berenjena.",
+          "note_lad": "Su konsierto entero de la serie Homegrown en la Biblioteka del Kongreso: kantikas en ladino de Bulgaria, Saray i Kushta, una avanera kubana, un vals de Venezuela i, al kavo, la kantika de la berendjena.",
+          "video": {
+            "type": "loc",
+            "src": "https://www.loc.gov/item/video-10770/?&embed=resources",
+            "url": "https://www.loc.gov/item/video-10770/",
+            "channel": "Library of Congress"
+          },
+          "license": "Embedded with the Library of Congress player",
+          "license_es": "Insertado con el reproductor de la Biblioteca del Congreso",
+          "license_lad": "Metido kon el reproduktor de la Biblioteka del Kongreso"
+        }
+      ],
+      "region_es": "Florida",
+      "region_lad": "Florida",
+      "voice": {
+        "note": "Susana Behar, born in Havana, raised in Caracas and living in Miami since 1983, is Miami's Sephardi voice. She founded The Sephardic Music Ensemble in 2007 and shares these videos with Sephardi Spaces.",
+        "note_es": "Susana Behar, nacida en La Habana, criada en Caracas y residente en Miami desde 1983, es la voz sefardí de Miami. Fundó The Sephardic Music Ensemble en 2007 y comparte estos vídeos con Sephardi Spaces.",
+        "note_lad": "Susana Behar, nasida en La Avana, kresida en Karakas i bivienda en Miami dezde 1983, es la boz sefaradi de Miami. Fondo The Sephardic Music Ensemble en 2007 i kompartiye estos videos kon Sephardi Spaces.",
+        "links": [
           {
             "label": "Her profile in the Sephardi Spaces archive",
             "label_es": "Su perfil en el archivo de Sephardi Spaces",
@@ -82,6 +160,31 @@
       "region": "Before 1492",
       "lon": -5.98,
       "programs": [
+        {
+          "id": "morenika",
+          "title": "Morenika",
+          "lang": "Judeo-Spanish",
+          "lang_es": "judeoespañol",
+          "lang_lad": "djudeo-espanyol",
+          "occasion": "home",
+          "loved": true,
+          "performer": "LADANIVA",
+          "recorded": "Official video",
+          "recorded_es": "Vídeo oficial",
+          "recorded_lad": "Video ofisial",
+          "note": "\"Morenika a mi me yaman\": they call me the little dark one. The song answers the bride of the Song of Songs, \"I am dark, but beautiful\", and Sephardim sang it at weddings from Salonica to Morocco. Today it is one of the best-loved Ladino songs in the world. LADANIVA, the band that represented Armenia at Eurovision in 2024, turns it into a dance.",
+          "note_es": "«Morenika a mí me yaman»: me llaman morenita. La canción responde a la novia del Cantar de los Cantares, «morena soy, pero hermosa», y los sefardíes la cantaban en las bodas de Salónica a Marruecos. Hoy es una de las canciones en ladino más queridas del mundo. LADANIVA, el grupo que representó a Armenia en Eurovisión 2024, la convierte en baile.",
+          "note_lad": "«Morenika a mi me yaman»: me yaman morenika. La kantika le responde a la novia del Kantar de los Kantares, «morena so, ma ermoza», i los sefaradis la kantavan en las bodas de Saloniko a Maroko. Oy es una de las kantikas en ladino mas keridas del mundo. LADANIVA, el grupo ke reprezento a Armenia en Eurovision 2024, la aze bayle.",
+          "video": {
+            "type": "youtube",
+            "id": "GMrI0pfkVcs",
+            "channel": "LADANIVA",
+            "url": "https://www.youtube.com/watch?v=GMrI0pfkVcs"
+          },
+          "license": "Embedded from the artist's official YouTube channel",
+          "license_es": "Insertado desde el canal oficial de YouTube del artista",
+          "license_lad": "Metido del kanal ofisial de YouTube del artista"
+        },
         {
           "id": "abenamar",
           "title": "Romance de Abenámar",
@@ -318,6 +421,43 @@
       "region_lad": "Sur de Tunez"
     },
     {
+      "id": "sarajevo",
+      "city": "Sarajevo",
+      "region": "Bosnia",
+      "lon": 18.41,
+      "city_es": "Sarajevo",
+      "region_es": "Bosnia",
+      "city_lad": "Saray",
+      "region_lad": "Bosna",
+      "programs": [
+        {
+          "id": "ocho-kandelikas",
+          "title": "Ocho Kandelikas",
+          "lang": "Judeo-Spanish",
+          "lang_es": "judeoespañol",
+          "lang_lad": "djudeo-espanyol",
+          "occasion": "hanukkah",
+          "loved": true,
+          "performer": "Flory Jagoda",
+          "recorded": "Released by her label",
+          "recorded_es": "Publicada por su sello",
+          "recorded_lad": "Publikada por su etiketa",
+          "note": "\"Ocho kandelikas para mi\": eight little candles for me. Flory Jagoda (1923–2021), born in Sarajevo and later a beloved teacher near Washington, wrote this joyful Hanukkah song in Ladino in 1983. Children now sing it around the world as they light the candles. This is her own recording.",
+          "note_es": "«Ocho kandelikas para mí»: ocho velitas para mí. Flory Jagoda (1923–2021), nacida en Sarajevo y después querida maestra cerca de Washington, escribió esta alegre canción de Janucá en ladino en 1983. Hoy la cantan niños de todo el mundo al encender las velas. Esta es su propia grabación.",
+          "note_lad": "«Ocho kandelikas para mi». Flory Jagoda (1923–2021), nasida en Saray i despues ambezadera muy kerida serka de Washington, eskrivio esta kantika alegre de Hanuka en ladino en 1983. Oy la kantan kriaturas en todo el mundo kuando ensienden las kandelikas. Este es su propio enregistramiento.",
+          "video": {
+            "type": "youtube",
+            "id": "CuzweciUt4k",
+            "channel": "Flory Jagoda - Topic",
+            "url": "https://www.youtube.com/watch?v=CuzweciUt4k"
+          },
+          "license": "Embedded from YouTube (the label's official channel)",
+          "license_es": "Insertado desde YouTube (canal oficial del sello)",
+          "license_lad": "Metido de YouTube (kanal ofisial de la etiketa)"
+        }
+      ]
+    },
+    {
       "id": "larissa",
       "city": "Larissa",
       "region": "Thessaly",
@@ -357,6 +497,31 @@
       "region": "Ottoman Macedonia",
       "lon": 22.94,
       "programs": [
+        {
+          "id": "la-rosa",
+          "title": "La Rosa Enflorece",
+          "lang": "Judeo-Spanish",
+          "lang_es": "judeoespañol",
+          "lang_lad": "djudeo-espanyol",
+          "occasion": "home",
+          "loved": true,
+          "performer": "Nani Vazana",
+          "recorded": "Official video",
+          "recorded_es": "Vídeo oficial",
+          "recorded_lad": "Video ofisial",
+          "note": "\"La rosa enflorece en el mes de mayo\": the rose blooms in May, the nightingales sing, and a heart in love suffers. One of the most recorded Sephardi songs. Nani Vazana sings the old repertoire and also writes new songs in Ladino.",
+          "note_es": "«La rosa enflorece en el mes de mayo»: la rosa florece en mayo, cantan los ruiseñores y sufre un corazón enamorado. Es una de las canciones sefardíes más grabadas. Nani Vazana canta el repertorio antiguo y también escribe canciones nuevas en ladino.",
+          "note_lad": "«La roza enflorese en el mez de mayo»: la roza enflorese en mayo, los bilbilikos kantan i un korason namorado sufre. Es una de las kantikas sefaradis mas enregistradas. Nani Vazana kanta el repertorio antiguo i eskrive tambien kantikas muevas en ladino.",
+          "video": {
+            "type": "youtube",
+            "id": "SIp8svNlpOg",
+            "channel": "Nani Vazana",
+            "url": "https://www.youtube.com/watch?v=SIp8svNlpOg"
+          },
+          "license": "Embedded from the artist's official YouTube channel",
+          "license_es": "Insertado desde el canal oficial de YouTube del artista",
+          "license_lad": "Metido del kanal ofisial de YouTube del artista"
+        },
         {
           "id": "fuego",
           "title": "La cantiga del fuego",
@@ -527,7 +692,58 @@
           "lang_lad": "djudeo-espanyol",
           "recorded_lad": "Sevilia, 2019",
           "performer_lad": "Sephardica: Ángeles Núñez (boz i pandero), Emilio Villalba (gitara del Renasimiento), Sara Marina (pandero kuadrado)",
-          "note_lad": "Koplas ke kuentan, una detras de otra, las maneras de gizar la berendjena, la zarzavata mas kerida de las kuzinas sefaradis otomanas. Naide no save ken las eskrivio ni ande. Elena Romero metio la kantika en su antolojia de koplas sefaradis de 1988. El almodrote, de berendjena i kezo, esta en La Meza de Oy, el almanak de komidas de Sephardi Spaces."
+          "note_lad": "Koplas ke kuentan, una detras de otra, las maneras de gizar la berendjena, la zarzavata mas kerida de las kuzinas sefaradis otomanas. Naide no save ken las eskrivio ni ande. Elena Romero metio la kantika en su antolojia de koplas sefaradis de 1988. El almodrote, de berendjena i kezo, esta en La Meza de Oy, el almanak de komidas de Sephardi Spaces.",
+          "loved": true
+        },
+        {
+          "id": "adio-kerida",
+          "title": "Adio Kerida",
+          "lang": "Judeo-Spanish",
+          "lang_es": "judeoespañol",
+          "lang_lad": "djudeo-espanyol",
+          "occasion": "home",
+          "loved": true,
+          "performer": "Yasmin Levy",
+          "recorded": "Official video",
+          "recorded_es": "Vídeo oficial",
+          "recorded_lad": "Video ofisial",
+          "note": "\"Adio, kerida\": goodbye, my love. A farewell to a lover who has broken faith, and probably the best-known Ladino song today. Yasmin Levy, born in Jerusalem and the daughter of the Ladino song collector Yitzhak Levy, carried it to concert halls around the world.",
+          "note_es": "«Adió, querida»: la despedida de un amor que ha faltado a su palabra, y probablemente la canción en ladino más conocida hoy. Yasmin Levy, nacida en Jerusalén e hija del recopilador de canciones ladinas Yitzhak Levy, la llevó a escenarios de todo el mundo.",
+          "note_lad": "«Adio, kerida»: la despedida de un amor ke no guadro su palavra, i kaji siguro la kantika en ladino mas konosida de oy. Yasmin Levy, nasida en Yerushalayim, ija del rekojedor de kantikas ladinas Yitzhak Levy, la yevo a los teatros de todo el mundo.",
+          "video": {
+            "type": "youtube",
+            "id": "sxqXiVOiP4U",
+            "channel": "Yasmin Levy",
+            "url": "https://www.youtube.com/watch?v=sxqXiVOiP4U"
+          },
+          "license": "Embedded from the artist's official YouTube channel",
+          "license_es": "Insertado desde el canal oficial de YouTube del artista",
+          "license_lad": "Metido del kanal ofisial de YouTube del artista"
+        },
+        {
+          "id": "arvoles",
+          "title": "Arvoles yoran por luvias",
+          "lang": "Judeo-Spanish",
+          "lang_es": "judeoespañol",
+          "lang_lad": "djudeo-espanyol",
+          "occasion": "home",
+          "loved": true,
+          "performer": "Janet & Jak Esim Ensemble",
+          "recorded": "Istanbul",
+          "recorded_es": "Estambul",
+          "recorded_lad": "Kushta",
+          "note": "\"The trees cry for rain, and the mountains for air\": a song of longing from the Ottoman Sephardi repertoire. Janet and Jak Esim have sung Ladino in Istanbul for decades and are among the city's best-known voices of the tradition.",
+          "note_es": "«Los árboles lloran por lluvias y las montañas por aires»: una canción de añoranza del repertorio sefardí otomano. Janet y Jak Esim llevan décadas cantando en ladino en Estambul y están entre las voces más conocidas de esa tradición.",
+          "note_lad": "«Arvoles yoran por luvias i montanyas por aires»: una kantika de ansia del repertorio sefaradi otomano. Janet i Jak Esim kantan en ladino en Kushta dezde munchos anyos i son de las bozes mas konosidas de esta tradision.",
+          "video": {
+            "type": "youtube",
+            "id": "XFVeLkrxy8g",
+            "channel": "Janet & Jak Esim",
+            "url": "https://www.youtube.com/watch?v=XFVeLkrxy8g"
+          },
+          "license": "Embedded from the artist's official YouTube channel",
+          "license_es": "Insertado desde el canal oficial de YouTube del artista",
+          "license_lad": "Metido del kanal ofisial de YouTube del artista"
         }
       ],
       "city_es": "Estambul",
@@ -655,27 +871,6 @@
       "group": "Voices of today",
       "items": [
         {
-          "name": "Susana Behar",
-          "note": "Havana-born Ladino singer, in Miami since 1983",
-          "note_es": "Cantante de ladino nacida en La Habana, en Miami desde 1983",
-          "note_lad": "Kantadora de ladino nasida en La Avana, en Miami dezde 1983",
-          "q": "Susana Behar Sephardic"
-        },
-        {
-          "name": "Flory Jagoda",
-          "note": "Sarajevo-born keeper of Bosnian Sephardi song",
-          "q": "Flory Jagoda",
-          "note_es": "Nacida en Sarajevo, guardiana de la canción sefardí de Bosnia",
-          "note_lad": "Nasida en Saray, guadradora de la kantika sefaradi de Bosna"
-        },
-        {
-          "name": "Yasmin Levy",
-          "note": "Ladino song with flamenco, from Jerusalem",
-          "q": "Yasmin Levy Ladino",
-          "note_es": "Canción en ladino con flamenco, desde Jerusalén",
-          "note_lad": "Kantika en ladino kon flamenko, de Yerushalayim"
-        },
-        {
           "name": "Mor Karbasi",
           "note": "Ladino and Haketía, Moroccan and Iranian roots",
           "q": "Mor Karbasi",
@@ -734,5 +929,25 @@
       "name_es": "Salónica en la canción sefardí de Estados Unidos",
       "name_lad": "Saloniko en la kantika sefaradi de Amerika"
     }
-  ]
+  ],
+  "loved": {
+    "name": "Most loved songs",
+    "months": "Sung everywhere",
+    "blurb": "Sung at weddings, holidays and concerts around the world today.",
+    "name_es": "Las canciones más queridas",
+    "months_es": "En todo el mundo",
+    "blurb_es": "Se cantan hoy en bodas, fiestas y conciertos de todo el mundo.",
+    "name_lad": "Las kantikas mas keridas",
+    "months_lad": "En todo el mundo",
+    "blurb_lad": "Se kantan oy en bodas, fiestas i konsiertos en todo el mundo.",
+    "order": [
+      "morenika",
+      "adio-kerida",
+      "ocho-kandelikas",
+      "la-rosa",
+      "berenjena",
+      "kazas-boda",
+      "arvoles"
+    ]
+  }
 }
