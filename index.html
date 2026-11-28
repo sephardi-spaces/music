@@ -136,8 +136,14 @@ h1 .lit { color: var(--accent); }
 .bar i { display: block; height: 100%; width: 0; background: var(--glow); border-radius: 2px; }
 
 /* ---------- station card + listings ---------- */
-.main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; padding-block: 30px 10px; align-items: start; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; padding-block: 30px 10px; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 24px clamp(18px, 3vw, 30px) 26px; min-width: 0; }
+.c-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px 36px; align-items: start; }
+.c-left, .c-right { min-width: 0; }
+.c-right .meta:first-child { margin-top: 18px; }
+.c-story { margin-top: 12px; }
+#guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; align-items: start; }
+.gcol { min-width: 0; }
 .c-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 .c-city { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .05em; }
 .c-city small { font-family: var(--f-mono); font-weight: 400; font-size: .7rem; letter-spacing: .08em; color: var(--muted); margin-left: 8px; }
@@ -201,8 +207,10 @@ footer { padding-block: 26px 40px; color: var(--muted); font-size: .86rem; }
 footer p { max-width: 72ch; margin: 0 0 6px; }
 .draft { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .06em; color: var(--muted); }
 
+@media (max-width: 1100px) { #guide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
-  .main { grid-template-columns: minmax(0, 1fr); }
+  .c-body { grid-template-columns: minmax(0, 1fr); }
+  #guide { grid-template-columns: minmax(0, 1fr); }
   .off-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
@@ -554,6 +562,7 @@ function renderCard() {
     h += `<p class="tabs-h">${esc(t("here"))}</p><div class="tabs" role="group" aria-label="${esc(t("here"))}">` + s.programs.map((q, k) =>
       `<button type="button" data-prog="${k}" aria-pressed="${k === pi}">${q.video ? "▶ " : ""}${esc(L(q, "title"))}</button>`).join("") + `</div>`;
   }
+  h += `<div class="c-body"><div class="c-left">`;
   if (p.script) h += `<div class="script" lang="he" dir="rtl">${esc(p.script)}</div>`;
   h += `<h3 class="c-title">${esc(L(p, "title"))}</h3>`;
   if (p.incipit) h += `<p class="incipit">${esc(p.incipit)}</p>`;
@@ -561,35 +570,42 @@ function renderCard() {
     const vsrc = p.video.type === "youtube" ? `https://www.youtube-nocookie.com/embed/${p.video.id}?rel=0` : p.video.src;
     h += `<div class="vid" style="aspect-ratio:${p.video.type === "youtube" ? "16 / 9" : "697 / 600"}"><iframe src="${esc(vsrc)}" title="${esc(L(p, "title"))} · ${esc(L(p, "performer"))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
   }
+  // the story sits under the title when there is no video, and beside the video when there is one
+  let story = `<p class="note">${esc(L(p, "note"))}</p>`;
+  if (p.pair) story += `<button type="button" class="pair" data-pair="${esc(p.pair.station)}|${esc(p.pair.program)}">⇄ ${esc(L(p.pair, "label"))}</button>`;
+  if (p.food) story += `<a class="pair" href="${siteUrl("food")}#${esc(p.food.id)}" target="_top">${esc(L(p.food, "label"))} →</a>`;
+  if (!p.video) h += `<div class="c-story">${story}</div>`;
+  h += `</div><div class="c-right">`;
   h += `<dl class="meta"><dt>${t("performer")}</dt><dd>${esc(L(p, "performer"))}</dd><dt>${t("recorded")}</dt><dd>${esc(L(p, "recorded"))}</dd>
         <dt>${t("language")}</dt><dd>${esc(L(p, "lang"))}</dd><dt>${t("occasion")}</dt><dd>${esc(occName(p.occasion))}</dd></dl>`;
-  h += `<p class="note">${esc(L(p, "note"))}</p>`;
-  if (t("contentNote")) h += `<p class="draft" style="margin-top:10px">${esc(t("contentNote"))}</p>`;
-  if (p.pair) h += `<button type="button" class="pair" data-pair="${esc(p.pair.station)}|${esc(p.pair.program)}">⇄ ${esc(L(p.pair, "label"))}</button>`;
-  if (p.food) h += `<a class="pair" href="${siteUrl("food")}#${esc(p.food.id)}" target="_top">${esc(L(p.food, "label"))} →</a>`;
+  if (p.video) h += story;
   const srcUrl = p.video ? p.video.url : p.source;
   const srcLabel = p.video ? (p.video.type === "youtube" ? "YouTube · " + p.video.channel : p.video.channel) : t("source");
   h += `<div class="src"><span>${esc(L(p, "license"))}</span>${p.credit ? `<span>${esc(p.credit)}</span>` : ""}<a href="${esc(srcUrl)}" target="_blank" rel="noopener">${esc(srcLabel)} ↗</a>${p.dur ? `<span>${fmt(p.dur)}</span>` : ""}</div>`;
   if (s.voice) h += `<div class="voice"><p class="note">${esc(L(s.voice, "note"))}</p><p class="voice-links">${s.voice.links.map(k => `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(L(k, "label"))} ↗</a>`).join("")}</p></div>`;
+  h += `</div></div>`;
   card.innerHTML = h;
 }
 
 function renderGuide() {
-  const g = $("guide"); let h = "";
+  const g = $("guide"); let h = ""; const cols = [];
   const row = r => `<button type="button" class="row" data-go="${r.i}|${r.k}" data-pid="${r.p.id}"><span class="rc">${esc(L(r.s, "city"))}</span><span class="rt">${esc(L(r.p, "title"))}</span><span class="rd">${r.p.dur ? fmt(r.p.dur) : (r.p.video ? "▶ " + t("video") : "")}</span></button>`;
   const all = []; ST.forEach((s, i) => s.programs.forEach((p, k) => all.push({ s, i, p, k })));
   const lv = DATA.loved;
   if (lv) {
     const rows = lv.order.map(id => all.find(r => r.p.id === id)).filter(Boolean);
-    h += `<section class="occ loved"><div class="occ-h"><b>${esc(L(lv, "name"))}</b><span>${esc(L(lv, "months"))}</span></div><p>${esc(L(lv, "blurb"))}</p>` + rows.map(row).join("") + `</section>`;
+    cols.push(`<section class="occ loved"><div class="occ-h"><b>${esc(L(lv, "name"))}</b><span>${esc(L(lv, "months"))}</span></div><p>${esc(L(lv, "blurb"))}</p>` + rows.map(row).join("") + `</section>`);
   }
   for (const o of DATA.occasions) {
     const rows = all.filter(r => r.p.occasion === o.id && !r.p.loved);
     if (!rows.length) continue;
-    h += `<section class="occ"><div class="occ-h"><b>${esc(L(o, "name"))}</b><span>${esc(L(o, "months"))}</span></div><p>${esc(L(o, "blurb"))}</p>` +
-      rows.map(row).join("") +
-      `</section>`;
+    cols.push(`<section class="occ"><div class="occ-h"><b>${esc(L(o, "name"))}</b><span>${esc(L(o, "months"))}</span></div><p>${esc(L(o, "blurb"))}</p>` +
+      rows.map(row).join("") + `</section>`);
   }
+  // three columns of similar length: most loved | High Holy Days with the songs outside the synagogue | Pesach and Lag BaOmer
+  const last = cols.length > 3 ? cols[cols.length - 1] : "";
+  const mid = cols.length > 3 ? cols.slice(2, -1) : cols.slice(2);
+  h = `<div class="gcol">${cols[0] || ""}</div><div class="gcol">${(cols[1] || "") + last}</div><div class="gcol">${mid.join("")}</div>`;
   g.innerHTML = h;
 }
 function renderGuideState() {
